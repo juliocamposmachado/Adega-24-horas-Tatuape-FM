@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useSearchStore } from '../store/searchStore';
-import { ProductCategory } from '../types/Product';
+import { Product, ProductCategory } from '../types/Product';
 import capaAdega from '../capaadegaradio.jpg';
 
 // Cardápio atualizado em 28/12/2026 a partir do cardápio do iFood da Adega.
@@ -1074,6 +1074,63 @@ export const HomePage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('destaques');
   const searchQuery = useSearchStore(state => state.query);
 
+  // Cadastro só na hora de pedir: abre ao clicar em "Pedir pelo WhatsApp",
+  // guarda os dados no aparelho do cliente e manda tudo junto na mensagem.
+  const [pedidoProduto, setPedidoProduto] = useState<Product | null>(null);
+  const [form, setForm] = useState(() => {
+    try {
+      return { nome: '', whatsapp: '', entrega: 'entrega', rua: '', numero: '', bairro: '', cep: '', complemento: '', referencia: '', quantidade: '1', observacao: '', maior18: false,
+        ...JSON.parse(localStorage.getItem('adegaCliente') || '{}') };
+    } catch {
+      return { nome: '', whatsapp: '', entrega: 'entrega', rua: '', numero: '', bairro: '', cep: '', complemento: '', referencia: '', quantidade: '1', observacao: '', maior18: false };
+    }
+  });
+  const [localizacao, setLocalizacao] = useState('');
+  const [erroForm, setErroForm] = useState('');
+
+  const campo = (nome: string, valor: string | boolean) =>
+    setForm((f: typeof form) => ({ ...f, [nome]: valor }));
+
+  const usarLocalizacao = () => {
+    if (!navigator.geolocation) { setErroForm('Este aparelho não oferece localização.'); return; }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => setLocalizacao(`https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`),
+      () => setErroForm('Localização não permitida — sem problema, o endereço escrito basta.'),
+      { timeout: 10000 }
+    );
+  };
+
+  const enviarPedido = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!pedidoProduto) return;
+    if (!form.nome.trim() || !form.whatsapp.trim()) { setErroForm('Preencha seu nome e seu WhatsApp.'); return; }
+    if (form.entrega === 'entrega' && (!form.rua.trim() || !form.numero.trim() || !form.bairro.trim())) {
+      setErroForm('Para entrega, preencha rua, número e bairro.'); return;
+    }
+    if ((pedidoProduto.isAlcoholic || pedidoProduto.isTabacco) && !form.maior18) {
+      setErroForm('Confirme que você tem 18 anos ou mais.'); return;
+    }
+    localStorage.setItem('adegaCliente', JSON.stringify(form));
+    const linhas = [
+      'Quero pedir na Adega 24 Horas:',
+      `Produto: ${pedidoProduto.name}`,
+      `Quantidade: ${form.quantidade || '1'}`,
+      '',
+      `Nome: ${form.nome}`,
+      `WhatsApp: ${form.whatsapp}`,
+    ];
+    if (form.entrega === 'entrega') {
+      linhas.push(`Entrega: ${form.rua}, ${form.numero}${form.complemento ? ' - ' + form.complemento : ''} - ${form.bairro}${form.cep ? ' - CEP ' + form.cep : ''}`);
+      if (form.referencia) linhas.push(`Referência: ${form.referencia}`);
+    } else {
+      linhas.push('Vou retirar na Adega.');
+    }
+    if (localizacao) linhas.push(`Minha localização: ${localizacao}`);
+    if (form.observacao) linhas.push(`Observação: ${form.observacao}`);
+    window.open(`https://wa.me/5511970603441?text=${encodeURIComponent(linhas.join('\n'))}`, '_blank');
+    setPedidoProduto(null);
+  };
+
   const allCategories = useMemo(() => {
     const allProducts = productCategories.filter(category => category.id !== 'destaques').flatMap(category => category.products);
     return [
@@ -1167,20 +1224,99 @@ export const HomePage: React.FC = () => {
                   <p className="text-sm text-gray-500 mb-4">{product.volume}</p>
                 )}
                 <div className="flex items-center justify-end">
-                  <a
-                    href={`https://wa.me/5511970603441?text=${encodeURIComponent('Quero pedir: ' + product.name)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    onClick={() => { setErroForm(''); setLocalizacao(''); setPedidoProduto(product); }}
                     className="px-4 py-2 rounded-lg transition inline-block text-center bg-green-600 text-white hover:bg-green-700"
                   >
                     Pedir pelo WhatsApp
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
           ))}
         </div>
       </section>
+
+      {pedidoProduto && (
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-end md:items-center justify-center p-0 md:p-4" onClick={() => setPedidoProduto(null)}>
+          <form
+            onSubmit={enviarPedido}
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white text-gray-900 w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl md:rounded-2xl p-5"
+          >
+            <div className="flex items-start justify-between gap-3 mb-1">
+              <h3 className="text-xl font-bold">Seu pedido</h3>
+              <button type="button" onClick={() => setPedidoProduto(null)} className="text-2xl leading-none px-2" aria-label="Fechar">×</button>
+            </div>
+            <p className="font-medium mb-1">{pedidoProduto.name}</p>
+            <p className="text-sm text-gray-500 mb-4">Preencha uma vez — fica guardado no seu aparelho para o próximo pedido. Ao enviar, abre o WhatsApp com tudo escrito.</p>
+
+            <label className="block text-sm font-medium mb-3">Quantidade
+              <input type="number" min="1" value={form.quantidade} onChange={(e) => campo('quantidade', e.target.value)} className="mt-1 w-24 border rounded-lg px-3 py-2" />
+            </label>
+            <label className="block text-sm font-medium mb-3">Seu nome *
+              <input value={form.nome} onChange={(e) => campo('nome', e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2" autoComplete="name" />
+            </label>
+            <label className="block text-sm font-medium mb-3">Seu WhatsApp *
+              <input value={form.whatsapp} onChange={(e) => campo('whatsapp', e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2" autoComplete="tel" inputMode="tel" placeholder="(11) 99999-9999" />
+            </label>
+
+            <div className="flex gap-4 mb-3 text-sm font-medium">
+              <label className="flex items-center gap-2">
+                <input type="radio" name="entrega" checked={form.entrega === 'entrega'} onChange={() => campo('entrega', 'entrega')} /> Entrega
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="radio" name="entrega" checked={form.entrega === 'retirada'} onChange={() => campo('entrega', 'retirada')} /> Vou retirar
+              </label>
+            </div>
+
+            {form.entrega === 'entrega' && (
+              <>
+                <label className="block text-sm font-medium mb-3">Rua *
+                  <input value={form.rua} onChange={(e) => campo('rua', e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2" autoComplete="street-address" />
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="block text-sm font-medium mb-3">Número *
+                    <input value={form.numero} onChange={(e) => campo('numero', e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2" />
+                  </label>
+                  <label className="block text-sm font-medium mb-3">CEP
+                    <input value={form.cep} onChange={(e) => campo('cep', e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2" autoComplete="postal-code" inputMode="numeric" />
+                  </label>
+                </div>
+                <label className="block text-sm font-medium mb-3">Bairro *
+                  <input value={form.bairro} onChange={(e) => campo('bairro', e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2" />
+                </label>
+                <label className="block text-sm font-medium mb-3">Complemento
+                  <input value={form.complemento} onChange={(e) => campo('complemento', e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2" placeholder="Apartamento, bloco, casa dos fundos..." />
+                </label>
+                <label className="block text-sm font-medium mb-3">Ponto de referência
+                  <input value={form.referencia} onChange={(e) => campo('referencia', e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2" />
+                </label>
+                <button type="button" onClick={usarLocalizacao} className="mb-3 px-4 py-2 rounded-lg border border-green-600 text-green-700 font-medium">
+                  {localizacao ? 'Localização anexada ✓' : 'Anexar minha localização (se permitir)'}
+                </button>
+              </>
+            )}
+
+            <label className="block text-sm font-medium mb-3">Observação
+              <textarea value={form.observacao} onChange={(e) => campo('observacao', e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2" rows={2} placeholder="Gelada, troco para quanto, forma de pagamento..." />
+            </label>
+
+            {(pedidoProduto.isAlcoholic || pedidoProduto.isTabacco) && (
+              <label className="flex items-center gap-2 text-sm font-medium mb-3">
+                <input type="checkbox" checked={form.maior18} onChange={(e) => campo('maior18', e.target.checked)} />
+                Tenho 18 anos ou mais
+              </label>
+            )}
+
+            {erroForm && <p className="text-red-700 font-medium mb-3">{erroForm}</p>}
+
+            <button type="submit" className="w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700">
+              Enviar pedido pelo WhatsApp
+            </button>
+          </form>
+        </div>
+      )}
     </div>
   );
 };
