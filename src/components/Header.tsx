@@ -30,8 +30,8 @@ export const Header: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Adega Rádio Tatuapé FM 24 Horas - Bebidas com Preços Populares</title>
-        <meta name="description" content="Sua adega 24 horas na Zona Leste de São Paulo. Cervejas geladas, destilados e bebidas com os melhores preços. Delivery rápido e ambiente acolhedor." />
+        <title>Adega Rádio Tatuapé FM 24 Horas - Peça pelo WhatsApp</title>
+        <meta name="description" content="Sua adega 24 horas na Zona Leste de São Paulo. Cervejas geladas, destilados e bebidas. Peça pelo WhatsApp. Delivery rápido e ambiente acolhedor." />
       </Helmet>
       <header className="bg-gray-800 text-gray-100 shadow-lg">
         <div className="container mx-auto px-4 py-4">
@@ -60,19 +60,19 @@ export const Header: React.FC = () => {
             <div className="flex items-center space-x-4">
               <button
                 onClick={openRadioStream}
-                className="animate-pulse bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-700 transition-colors hidden md:flex items-center gap-2"
+                className="animate-pulse bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors hidden md:flex items-center gap-2"
               >
                 <Radio size={20} />
                 <span className="font-medium">Ouça ao Vivo</span>
               </button>
 
               <a
-                href="https://www.ifood.com.br/delivery/sao-paulo-sp/adega-radio-tatuape-fm-24-horas-vila-regente-feijo"
+                href="https://wa.me/5511970603441?text=Quero%20pedir%20na%20Adega%2024%20Horas"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="animate-pulse bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-700 transition-colors hidden md:flex items-center gap-2"
+                className="animate-pulse bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors hidden md:flex items-center gap-2"
               >
-                <span className="font-medium">Pedir no iFood</span>
+                <span className="font-medium">Pedir pelo WhatsApp</span>
               </a>
 
               <button 
@@ -118,18 +118,18 @@ export const Header: React.FC = () => {
             <div className="flex gap-2 mt-4">
               <button
                 onClick={openRadioStream}
-                className="flex-1 animate-pulse bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-700 transition-colors flex items-center justify-center gap-2"
+                className="flex-1 animate-pulse bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
               >
                 <Radio size={20} />
                 <span className="font-medium">Ouça ao Vivo</span>
               </button>
               <a
-                href="https://www.ifood.com.br/delivery/sao-paulo-sp/adega-radio-tatuape-fm-24-horas-vila-regente-feijo"
+                href="https://wa.me/5511970603441?text=Quero%20pedir%20na%20Adega%2024%20Horas"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 animate-pulse bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-700 transition-colors flex items-center justify-center gap-2"
+                className="flex-1 animate-pulse bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
               >
-                <span className="font-medium">Pedir no iFood</span>
+                <span className="font-medium">Pedir pelo WhatsApp</span>
               </a>
             </div>
           </div>
