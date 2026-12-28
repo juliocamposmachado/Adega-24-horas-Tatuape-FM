@@ -1067,7 +1067,7 @@ const productCategories: ProductCategory[] = [
         isTabacco: true
       }
     ]
-  },,
+  }
 ];
 
 export const HomePage: React.FC = () => {
