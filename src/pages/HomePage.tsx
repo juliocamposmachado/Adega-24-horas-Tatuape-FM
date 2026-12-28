@@ -1,8 +1,866 @@
 import React, { useState, useMemo } from 'react';
 import { useSearchStore } from '../store/searchStore';
-import { Product, ProductCategory } from '../types/Product';
+import { ProductCategory } from '../types/Product';
+import capaAdega from '../capaadegaradio.jpg';
 
+// Cardápio atualizado em 28/12/2026 a partir do cardápio do iFood da Adega.
+// Sem preços no site: pedido só pelo WhatsApp. Vinhos Santa Carolina removidos (sem estoque).
 const productCategories: ProductCategory[] = [
+  {
+    id: 'destaques',
+    name: 'Destaques',
+    products: [
+      {
+        id: 'destaque-cerveja-budweiser-lata-269ml',
+        name: 'Cerveja Budweiser Lata 269ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192219_1mxwwj2iup1.jpg',
+        category: 'Destaques',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'destaque-cerveja-imperio-puro-malte-pilsen-269ml',
+        name: 'Cerveja Império Puro Malte Pilsen 269ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202601051727_t5zqsmbinz7.png',
+        category: 'Destaques',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'destaque-cerveja-lager-duplo-malte-brahma-269ml',
+        name: 'Cerveja Lager Duplo Malte Brahma 269ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202505210929_er9yxh5l69e.png',
+        category: 'Destaques',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'destaque-cerveja-stella-artois-269ml',
+        name: 'Cerveja Stella Artois 269ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202305121010_qfxinvnou4g.jpg',
+        category: 'Destaques',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'destaque-coca-cola-2l',
+        name: 'Coca Cola 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202605011855_t1v6l7l0tzb.jpeg',
+        category: 'Destaques',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'destaque-energetico-baly-maca-verde-2l',
+        name: 'Energético Baly Maçã Verde 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202611281618_spskr8ha38j.png',
+        category: 'Destaques',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'destaque-fanta-laranja-2l',
+        name: 'Fanta Laranja 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192237_sk0kydwy7k.jpg',
+        category: 'Destaques',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'destaque-heineken-lata-269-ml',
+        name: 'Heineken Lata 269 Ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202401300900_pre537n3v3j.png',
+        category: 'Destaques',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'destaque-skol-269ml',
+        name: 'Skol 269ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202410291843_86b3d97cvsp.jpeg',
+        category: 'Destaques',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'destaque-whisky-red-label-1l',
+        name: 'Whisky Red Label 1l',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190125_l5a387ocqmc.jpg',
+        category: 'Destaques',
+        inStock: true,
+        isAlcoholic: true
+      },
+    ]
+  },
+  {
+    id: 'cervejas',
+    name: 'Cervejas',
+    products: [
+      {
+        id: 'cerveja-amstel-lata-269-ml',
+        name: 'Cerveja Amstel Lata 269 Ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202602121831_iwvu894o66.png',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'cerveja-original-lata-269ml',
+        name: 'Cerveja Original Lata 269ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202511241231_1ui34u79znd.jpeg',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'cerveja-pilsen-puro-malte-unfiltered-eisenbahn-350ml',
+        name: 'Cerveja Pilsen Puro Malte Unfiltered Eisenbahn 350ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202512310909_0s9fy8xmmc1l.png',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'heineken-lata-269-ml',
+        name: 'Heineken Lata 269 Ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202401300900_pre537n3v3j.png',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'skol-269ml',
+        name: 'Skol 269ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202410291843_86b3d97cvsp.jpeg',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'cerveja-budweiser-lata-269ml',
+        name: 'Cerveja Budweiser Lata 269ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192219_1mxwwj2iup1.jpg',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'cerveja-stella-artois-269ml',
+        name: 'Cerveja Stella Artois 269ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202305121010_qfxinvnou4g.jpg',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'cerveja-lager-duplo-malte-brahma-269ml',
+        name: 'Cerveja Lager Duplo Malte Brahma 269ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202505210929_er9yxh5l69e.png',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'cerveja-importada-estrella-galicia-269ml-fardo-12un',
+        name: 'Cerveja Importada Estrella Galicia 269ml Fardo 12un',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202310101338_82zpcnrhovy.jpg',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'amstel-350ml',
+        name: 'Amstel 350ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202606302043_ysre1wfg3s.png',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'cerveja-budweiser-350ml',
+        name: 'Cerveja Budweiser 350ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192219_1837zl6pk18.jpg',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'cerveja-imperio-puro-malte-pilsen-269ml',
+        name: 'Cerveja Império Puro Malte Pilsen 269ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202601051727_t5zqsmbinz7.png',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'cerveja-itaipava-350ml',
+        name: 'Cerveja Itaipava 350ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202602061754_5k2rz7u7392.jpeg',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'cerveja-skol-lata-350ml',
+        name: 'Cerveja Skol Lata 350ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210182204_4w4y0uue66c.jpg',
+        category: 'Cervejas',
+        inStock: true,
+        isAlcoholic: true
+      },
+    ]
+  },
+  {
+    id: 'refrigerantes',
+    name: 'Refrigerantes',
+    products: [
+      {
+        id: 'refrigerante-dolly-guarana-2l',
+        name: 'Refrigerante Dolly Guaraná 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190038_rm1yer1nsn.jpg',
+        category: 'Refrigerantes',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'coca-cola-2l',
+        name: 'Coca Cola 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202605011855_t1v6l7l0tzb.jpeg',
+        category: 'Refrigerantes',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'fanta-laranja-2l',
+        name: 'Fanta Laranja 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192237_sk0kydwy7k.jpg',
+        category: 'Refrigerantes',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'coca-cola-pet-200ml',
+        name: 'Coca-Cola Pet 200ml',
+        description: 'Entrega 24 horas',
+        imageUrl: capaAdega,
+        category: 'Refrigerantes',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'refrigerante-guarana-antarctica-2l',
+        name: 'Refrigerante Guaraná Antarctica 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202511181304_mgpfg7o79zc.png',
+        category: 'Refrigerantes',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'coca-cola-1-5l',
+        name: 'Coca Cola 1,5l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202511291220_gdeky08gvpp.png',
+        category: 'Refrigerantes',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'refrigerante-coca-cola-2-5l',
+        name: 'Refrigerante Coca Cola 2,5l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202404031101_ggiwp7se77i.png',
+        category: 'Refrigerantes',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'fanta-laranja-2l-retornavel',
+        name: 'Fanta Laranja 2l Retornável',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202307060812_jslpr7vkt8g.jpg',
+        category: 'Refrigerantes',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'fanta-uva-2l',
+        name: 'Fanta Uva 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210200009_pughp0pxjwn.jpg',
+        category: 'Refrigerantes',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'refrigerante-sabor-limao-sprite-2l',
+        name: 'Refrigerante Sabor Limão Sprite 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202408061635_eimfm91u7vq.png',
+        category: 'Refrigerantes',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'suco-de-maracuja-maguary-fruit-shoot',
+        name: 'Suco De Maracujá Maguary Fruit Shoot',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202408092241_y76q62sq0w8.jpeg',
+        category: 'Refrigerantes',
+        inStock: true,
+        isAlcoholic: false
+      },
+    ]
+  },
+  {
+    id: 'energeticos',
+    name: 'Energéticos',
+    products: [
+      {
+        id: 'energetico-baly-maca-verde-2l',
+        name: 'Energético Baly Maçã Verde 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202611281618_spskr8ha38j.png',
+        category: 'Energéticos',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'energetico-baly-sabor-tropical-2-l',
+        name: 'Energético Baly Sabor Tropical 2 L',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202510132001_aitlk2jb17k.png',
+        category: 'Energéticos',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'energetico-tradicional-baly-2l',
+        name: 'Energético Tradicional Baly 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202305190948_0qdp4letz0b.jpg',
+        category: 'Energéticos',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'energetico-vibe-melancia-2l',
+        name: 'Energético Vibe Melancia 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202604071917_3hhh7lb2yni.jpeg',
+        category: 'Energéticos',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'energetico-vibe-pessego-e-morango-2l',
+        name: 'Energético Vibe Pêssego e Morango 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/7240887e-98ba-45e3-a55a-2ad2667f82a2/202608261712_7HAD_i.jpg',
+        category: 'Energéticos',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'energetico-vibe-tradicional-2l',
+        name: 'Energético Vibe Tradicional 2l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202510171342_t6i4v6kra3o.jpeg',
+        category: 'Energéticos',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'red-bull-energy-drink-250ml',
+        name: 'Red Bull Energy Drink 250ml',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202503032000_0w6lz7twxas.png',
+        category: 'Energéticos',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'energetico-furioso-tropical-250-ml',
+        name: 'Energético Furioso Tropical 250 Ml',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202505281436_fbg1gucrcv.png',
+        category: 'Energéticos',
+        inStock: true,
+        isAlcoholic: false
+      },
+    ]
+  },
+  {
+    id: 'cachaca',
+    name: 'Cachaça',
+    products: [
+      {
+        id: 'cachaca-pitu-original-350ml',
+        name: 'Cachaça Pitu Original 350ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210182337_tnni7nxspo7.jpg',
+        category: 'Cachaça',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'cachaca-velho-barreiro-garrafa-910ml',
+        name: 'Cachaça Velho Barreiro Garrafa 910ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180248_pfbmaojl1r.jpg',
+        category: 'Cachaça',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'aguardente-51-965ml',
+        name: 'Aguardente 51 965ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202505270945_2k9ido0adlk.png',
+        category: 'Cachaça',
+        inStock: true,
+        isAlcoholic: true
+      },
+    ]
+  },
+  {
+    id: 'gin',
+    name: 'Gin',
+    products: [
+      {
+        id: 'gin-brasileiro-apogee-negroni-1l',
+        name: 'Gin Brasileiro Apogee Negroni 1l',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202211091212_rh55gss6rgr.jpg',
+        category: 'Gin',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'gin-eternity-tropical-900ml',
+        name: 'Gin Eternity Tropical 900ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202603082304_eklj1d7s5u9.jpeg',
+        category: 'Gin',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'gin-rocks-1l',
+        name: 'Gin Rocks 1l',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202512160645_f48rhg3dbjs.png',
+        category: 'Gin',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'gin-seagers-980ml',
+        name: 'Gin Seagers 980ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210200052_zrpe8xchln.jpg',
+        category: 'Gin',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'gin-brasileiro-apogee-citrus-london-dry-1l',
+        name: 'Gin Brasileiro Apogee Citrus London Dry 1l',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202211091210_tf37lijjxxr.jpg',
+        category: 'Gin',
+        inStock: true,
+        isAlcoholic: true
+      },
+    ]
+  },
+  {
+    id: 'tequila',
+    name: 'Tequila',
+    products: [
+      {
+        id: 'tequila-tequiloka-silver-1-litro',
+        name: 'Tequila Tequiloka Silver 1 Litro',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180547_p3v1rbz3pze.jpg',
+        category: 'Tequila',
+        inStock: true,
+        isAlcoholic: true
+      },
+    ]
+  },
+  {
+    id: 'whisky',
+    name: 'Whisky',
+    products: [
+      {
+        id: 'whisky-bells-blended-scotch-garrafa-700ml',
+        name: 'Whisky Bells Blended Scotch Garrafa 700ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202307060014_kvet3kcolre.jpg',
+        category: 'Whisky',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'whisky-black-e-white-1-litro',
+        name: 'Whisky Black e White 1 Litro',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190016_812hrglh5hx.jpg',
+        category: 'Whisky',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'whisky-master-gold-900ml',
+        name: 'Whisky Master Gold 900ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202304171947_5bbiriq46qv.jpg',
+        category: 'Whisky',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'whisky-natu-nobilis-1l',
+        name: 'Whisky Natu Nobilis 1l',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192136_9kfj7af5hrc.jpg',
+        category: 'Whisky',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'whisky-red-label-1l',
+        name: 'Whisky Red Label 1l',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190125_l5a387ocqmc.jpg',
+        category: 'Whisky',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'whisky-white-horse-1l',
+        name: 'Whisky White Horse 1l',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180409_hl89qxe95js.jpg',
+        category: 'Whisky',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'whisky-gold-cockland-995ml',
+        name: 'Whisky Gold Cockland 995ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202211231526_qttkzutoxk9.jpg',
+        category: 'Whisky',
+        inStock: true,
+        isAlcoholic: true
+      },
+    ]
+  },
+  {
+    id: 'destilado',
+    name: 'Destilado',
+    products: [
+      {
+        id: 'catuaba-selvagem-garrafa-1l',
+        name: 'Catuaba Selvagem Garrafa 1l',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180017_4av33z3ziet.jpg',
+        category: 'Destilado',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'coquetel-alcoolico-canelinha-da-roca-900ml',
+        name: 'Coquetel Alcoólico Canelinha da Roça 900ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202408011410_azow1a26tpl.png',
+        category: 'Destilado',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'passport-honey-670ml',
+        name: 'Passport Honey 670ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202306232246_t2rocdqzqll.jpg',
+        category: 'Destilado',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'rum-montilla-carta-cristal-1l',
+        name: 'Rum Montilla Carta Cristal 1l',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202307060859_heietxf1p5t.jpg',
+        category: 'Destilado',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vermouth-bianco-cortezano-900ml',
+        name: 'Vermouth Bianco Cortezano 900ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210200505_1bi9mfwy8ov.jpg',
+        category: 'Destilado',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'conhaque-de-gengibre-domus-900ml',
+        name: 'Conhaque de Gengibre Domus 900ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202612091903_x50t6slhrb.png',
+        category: 'Destilado',
+        inStock: true,
+        isAlcoholic: true
+      },
+    ]
+  },
+  {
+    id: 'vodka',
+    name: 'Vodka',
+    products: [
+      {
+        id: 'vodka-askov-900ml',
+        name: 'Vodka Askov 900ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192253_y6qogpknatk.jpg',
+        category: 'Vodka',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vodka-smirnoff-garrafa-600ml',
+        name: 'Vodka Smirnoff Garrafa 600ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180238_3sco9r5t4q8.jpg',
+        category: 'Vodka',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vodka-skyy-980ml',
+        name: 'Vodka Skyy 980ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202308171456_zwgjfazchva.jpg',
+        category: 'Vodka',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vodka-orloff-1l',
+        name: 'Vodka Orloff 1l',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202506270826_txxblbb47dh.png',
+        category: 'Vodka',
+        inStock: true,
+        isAlcoholic: true
+      },
+    ]
+  },
+  {
+    id: 'vinhos',
+    name: 'Vinhos',
+    products: [
+      {
+        id: 'vinho-tinto-suave-olaria-750ml',
+        name: 'Vinho Tinto Suave Olaria 750ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190347_5gsaylkqxm.jpg',
+        category: 'Vinhos',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vinho-tinto-chalise-suave-garrafa-750ml',
+        name: 'Vinho Tinto Chalise Suave Garrafa 750ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180744_3kww51839f4.jpg',
+        category: 'Vinhos',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vinho-tinto-seco-chalise-750ml',
+        name: 'Vinho Tinto Seco Chalise 750ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202212051425_e8wjipfrt9m.jpg',
+        category: 'Vinhos',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vinho-branco-chalise-seco-garrafa-750ml',
+        name: 'Vinho Branco Chalise Seco Garrafa 750ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202510042212_0h372xip7qbc.png',
+        category: 'Vinhos',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vinho-tinto-seco-goes-tradicao-750ml',
+        name: 'Vinho Tinto Seco Góes Tradição 750ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202505211018_ehm2e64qcua.png',
+        category: 'Vinhos',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vinho-tinto-catafesta-suave-750ml',
+        name: 'Vinho Tinto Catafesta Suave 750ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202403270934_1zrocscdyn.jpeg',
+        category: 'Vinhos',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vinho-pata-negra-oro-tempranillo-750ml',
+        name: 'Vinho Pata Negra Oro Tempranillo 750ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202504081331_xw7zpb3gku.jpeg',
+        category: 'Vinhos',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vinho-argentino-toro-centenario-malbec-tinto-meio-seco-750ml',
+        name: 'Vinho Argentino Toro Centenario Malbec Tinto Meio Seco 750ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202504190907_dious83q1iu.jpeg',
+        category: 'Vinhos',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vinho-chileno-reservado-rose-paso-los-valles-750ml',
+        name: 'Vinho Chileno Reservado Rosé Paso Los Valles 750ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210200104_uzkpsvc0ib8.jpg',
+        category: 'Vinhos',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vinho-chileno-chilano-chardonnay-branco-seco-750ml',
+        name: 'Vinho Chileno Chilano Chardonnay Branco Seco 750ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190545_fbpiyelf2a.jpg',
+        category: 'Vinhos',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'vinho-tinto-seco-casa-rodrigues-1l',
+        name: 'Vinho Tinto Seco Casa Rodrigues 1L',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: capaAdega,
+        category: 'Vinhos',
+        inStock: true,
+        isAlcoholic: true
+      },
+      {
+        id: 'sidra-celebrate-cereser-660ml',
+        name: 'Sidra Celebrate Cereser 660ml',
+        description: 'Produto para maiores de 18 anos',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210200022_l6066r0ex1a.jpg',
+        category: 'Vinhos',
+        inStock: true,
+        isAlcoholic: true
+      },
+    ]
+  },
+  {
+    id: 'agua',
+    name: 'Água',
+    products: [
+      {
+        id: 'agua-de-coco-sococo-maracuja-200ml',
+        name: 'Água de Coco Sococo Maracujá 200ml',
+        description: 'Entrega 24 horas',
+        imageUrl: capaAdega,
+        category: 'Água',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'agua-mineral-sem-gas-petropolis-1-5l',
+        name: 'Água Mineral sem Gás Petrópolis 1,5l',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210202312_4qcqrqcjvjv.jpg',
+        category: 'Água',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'sococo-200ml-tangerina-agua-coco',
+        name: 'Sococo 200ml Tangerina Água Coco',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190411_anmnl420krv.jpg',
+        category: 'Água',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'minalba-agua-com-gas-510ml',
+        name: 'Minalba Água Com Gás 510ml',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202510031837_ckuv31ctryv.jpeg',
+        category: 'Água',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'agua-crystal-com-gas-500ml',
+        name: 'Água Crystal com Gás 500ml',
+        description: 'Entrega 24 horas',
+        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192309_7zkynyxpe27.jpg',
+        category: 'Água',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
+        id: 'agua-de-coco-sococo-integral-200ml',
+        name: 'Água de Coco Sococo Integral 200ml',
+        description: 'Entrega 24 horas',
+        imageUrl: capaAdega,
+        category: 'Água',
+        inStock: true,
+        isAlcoholic: false
+      },
+    ]
+  },
   {
     id: 'tabacaria',
     name: 'Tabacaria',
@@ -78,7 +936,6 @@ const productCategories: ProductCategory[] = [
       {
         id: 'essencia-ziggy-berry',
         name: 'Essência Ziggy Berry',
-        price: 18.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://cdn.awsli.com.br/800x800/1798/1798617/produto/220393374/essencia-ziggy-h-wsiebce1y2.jpg',
         category: 'Narguile',
@@ -90,7 +947,6 @@ const productCategories: ProductCategory[] = [
       {
         id: 'essencia-ziggy-menta',
         name: 'Essência Ziggy Menta',
-        price: 18.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://cdn.awsli.com.br/800x800/1798/1798617/produto/221741077/essencia-ziggy-h-p4ktouwya8.png',
         category: 'Narguile',
@@ -102,7 +958,6 @@ const productCategories: ProductCategory[] = [
       {
         id: 'essencia-ziggy-uva',
         name: 'Essência Ziggy Uva',
-        price: 18.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://cdn.awsli.com.br/300x300/861/861234/produto/26351252099945f72cb.jpg',
         category: 'Narguile',
@@ -114,7 +969,6 @@ const productCategories: ProductCategory[] = [
       {
         id: 'essencia-ziggy-tropical',
         name: 'Essência Ziggy Tropical',
-        price: 18.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://images.tcdn.com.br/img/img_prod/693228/essencia_ziggy_50g_tropical_mix_de_frutas_tropicais_2915_1_9c3e3ec8012c450bdc68523b406f8229.jpg',
         category: 'Narguile',
@@ -126,7 +980,6 @@ const productCategories: ProductCategory[] = [
       {
         id: 'essencia-ziggy-maca',
         name: 'Essência Ziggy Maçã',
-        price: 18.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://tse4.mm.bing.net/th/id/OIP.Zrp2_smwQ9S5anNoAUeHvQHaJ4?r=0&rs=1&pid=ImgDetMain&o=7&rm=3',
         category: 'Narguile',
@@ -138,7 +991,6 @@ const productCategories: ProductCategory[] = [
       {
         id: 'essencia-ziggy-limao',
         name: 'Essência Ziggy Limão',
-        price: 18.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://cdn.awsli.com.br/800x800/1798/1798617/produto/220599755/essencia-ziggy-f-y82qn6i0gw.jpg',
         category: 'Narguile',
@@ -150,7 +1002,6 @@ const productCategories: ProductCategory[] = [
       {
         id: 'rosh-clover',
         name: 'Rosh Clover',
-        price: 29.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://cdn.awsli.com.br/2500x2500/1798/1798617/produto/229392460/mudan-tabacaria-ym45ybu6iz.JPG',
         category: 'Narguile',
@@ -162,7 +1013,6 @@ const productCategories: ProductCategory[] = [
       {
         id: 'folha-aluminio-asterisco',
         name: 'Folha de Alumínio para Narguile - Asterisco (caixinha)',
-        price: 28.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_978713-MLB82776496720_032025-O.webp',
         category: 'Narguile',
@@ -174,7 +1024,6 @@ const productCategories: ProductCategory[] = [
       {
         id: 'carvao-stork',
         name: 'Carvão Stork, fibra coco 1kg',
-        price: 50.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://tse2.mm.bing.net/th/id/OIP.UHVuM7uLPt0w5hbbO3DeZQHaEN?r=0&rs=1&pid=ImgDetMain&o=7&rm=3',
         category: 'Tabacaria',
@@ -187,7 +1036,6 @@ const productCategories: ProductCategory[] = [
       {
         id: 'dichavador-beizze',
         name: 'Dichavadores Trituradores marca Beizze',
-        price: 10.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://m.media-amazon.com/images/I/51gYzpmuOKL._AC_SL1200_.jpg',
         category: 'Tabacaria',
@@ -199,7 +1047,6 @@ const productCategories: ProductCategory[] = [
       {
         id: 'seda-zomo',
         name: 'Seda Zomo Seda Natural Brown King Size',
-        price: 10.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://m.media-amazon.com/images/I/61uZ2x7Tq7L._AC_SL1148_.jpg',
         category: 'Tabacaria',
@@ -211,7 +1058,6 @@ const productCategories: ProductCategory[] = [
       {
         id: 'isqueiro-pedra',
         name: 'Isqueiro Pedra',
-        price: 8.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://m.media-amazon.com/images/I/41Xlxx2SDUL._AC_SY300_SX300_QL70_ML2_.jpg',
         category: 'Tabacaria',
@@ -221,920 +1067,15 @@ const productCategories: ProductCategory[] = [
         isTabacco: true
       }
     ]
-  },
-  {
-    id: 'destaques',
-    name: 'Destaques',
-    products: [
-      {
-        id: 'whisky-grants',
-        name: 'Whisky White Horse 500ml',
-        price: 97.25,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202301251147_bn3iotc9i9.jpg',
-        category: 'Whisky',
-        volume: 'Garrafa 500ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'agua-sao-lourenco',
-        name: 'Água de Coco Esterilizada Coco Quadrado 200ml',
-        price: 5.75,
-        originalPrice: 5.78,
-        description: 'Embalagem 200ml',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202302061238_ty8s5dss9q.jpg',
-        category: 'Águas',
-        volume: 'Embalagem 200ml',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'red-bull',
-        name: 'Energético Red Bull Energy Drink 250 Ml',
-        price: 18.98,
-        description: 'Lata 250ml',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202408281002_2paju92uril.png',
-        category: 'Energéticos',
-        volume: 'Lata 250ml',
-        inStock: true,
-        temperature: 'gelada'
-      }
-    ]
-  },
-  {
-    id: 'vinhos',
-    name: 'Vinhos',
-    products: [
-      {
-        id: 'espumante-salton',
-        name: 'Espumante Brut Rosé Salton 750ml',
-        price: 82.25,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190415_ekrije4yizi.jpg',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'lambrusco-villa-giada',
-        name: 'Frisante Italiano Tinto Lambrusco Villa Giada Amabile 750ml',
-        price: 55.00,
-        originalPrice: 90.00,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202211090841_88zse6ny4s9.jpg',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'santa-carolina-cab-merlot',
-        name: 'Santa Carolina Cabernet Sauvignon Merlot Vinho Tinto Chileno 750ml',
-        price: 55.00,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/29aa6191-cf23-4569-a8c3-d7bd66d877b5/202408062107_6631_i.jpg',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'santa-carolina-Chardonnay',
-        name: 'Santa Carolina Chardonnay Vinho Chileno Branco 750ml',
-        price: 57.50,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202211091148_uejd0bajwp9.jpg',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-       {
-        id: 'santa-carolina-Sauvignon-Blanc',
-        name: 'Santa Carolina Sauvignon Blanc Vinho Chileno Branco 750ml',
-        price: 55.00,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/d29d1980-6795-4180-8f01-49cdb4a8df76/202106110318_nzh5x6hyze.jpeg',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-       {
-        id: 'santa-carolina-Carmenere',
-        name: 'Santa Carolina Carmenère Vinho Chileno Tinto 750ml',
-        price: 55.00,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202405251019_90wdwwb49g.png',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-        {
-        id: 'santa-carolina-Malbec',
-        name: 'Santa Carolina Malbec Vinho Chileno Tinto 750ml',
-        price: 57.50,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202211091205_ravlvtyb2f.jpg',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'santa-carolina-Malbec',
-        name: 'Santa Carolina Cabernet Sauvignon Vinho Chileno Tinto 750ml',
-        price: 55.00,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/d29d1980-6795-4180-8f01-49cdb4a8df76/202106110318_bc2jcegna66.png',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-       {
-        id: 'santa-carolina-Merlot',
-        name: 'Santa Carolina Merlot Vinho Chileno Tinto 750ml',
-        price: 57.50,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/29aa6191-cf23-4569-a8c3-d7bd66d877b5/202403242035_5428_i.jpg',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-        {
-        id: 'santa-carolina-suave',
-        name: 'Santa Carolina Suave Vinho Chileno Tinto 750ml',
-        price: 57.50,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202503201212_q00bw1864c9.jpeg',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-       {
-        id: 'santa-carolina-suave-branco',
-        name: 'Santa Carolina Suave Vinho Chileno Branco 750ml',
-        price: 50.98,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202211091147_f8i478xemco.jpg',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-       {
-        id: 'olaria-tinto-suave',
-        name: 'Vinho Tinto Suave Olaria 750ml',
-        price: 87.50,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190347_5gsaylkqxm.jpg',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-       {
-        id: 'santa-carolina-cab-merlot',
-        name: 'Vinho Sul-Africano Rosé Nederburg 750ml',
-        price: 129.50,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202211080844_zg0utla96g.jpg',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-       {
-        id: 'santa-carolina-cab-merlot',
-        name: 'Vinho Sul-Africano 1791 Pinotage Nederburg 750ml',
-        price: 119.99,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180215_dsqy4ypv0a.jpg',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'lambrusco-villa-fabrizia',
-        name: 'Vinho Branco Lambrusco Villa Fabrizia Garrafa 750ml',
-        price: 76.65,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180018_ohuzjwszq0m.jpg',
-        category: 'Vinhos',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      }
-    ]
-  },
-  {
-    id: 'cervejas',
-    name: 'Cervejas',
-    products: [
-      {
-        id: 'weissbier-paulaner',
-        name: 'Cerveja Alemã Weissbier Dunkel Paulaner 500ml',
-        price: 37.50,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202211100802_8xlsu22sp7k.jpg',
-        category: 'Cervejas',
-        volume: 'Garrafa 500ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'antarctica-original',
-        name: 'Cerveja Bohemia Puro Malte 269ml',
-        price: 6.78,
-        originalPrice: 6.99,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192221_7k8xef6p7te.jpg',
-        category: 'Cervejas',
-        volume: 'Lata 269ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Brahma Duplo Malte 269ml',
-        price: 5.79,
-        originalPrice: 6.75,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202307171949_k4wct05u4mf.jpg',
-        category: 'Cervejas',
-        volume: 'Lata 269ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Budweiser Lata 269ml',
-        price: 6.99,
-        originalPrice: 8.00,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190038_ysdaqcw3lck.jpg',
-        category: 'Cervejas',
-        volume: 'Lata 269ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Estrella Galicia Lata 269ml',
-        price: 7.98,
-        originalPrice: 8.25,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202307060116_xwy09g197es.jpg',
-        category: 'Cervejas',
-        volume: 'Lata 269ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Extra Em Lata Corona 269ml',
-        price: 11.23,
-        originalPrice: 15.25,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202404081141_ple0gxqur7s.png',
-        category: 'Cervejas',
-        volume: 'Lata 269ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Heineken 350ml',
-        price: 10.58,
-        originalPrice: 13.25,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210182346_tqud55dpmvg.jpg',
-        category: 'Cervejas',
-        volume: 'Lata 350ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Heineken Lata com 269ml',
-        price: 9.38,
-        originalPrice: 10.78,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202401300900_pre537n3v3j.png',
-        category: 'Cervejas',
-        volume: 'Lata 269ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Lager Red Stripe 330ml',
-        price: 14.84,
-        originalPrice: 17.50,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202301131353_4wln3jprwhh.jpg',
-        category: 'Cervejas',
-        volume: 'Lata 330ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Lata Amstel 269ml',
-        price: 7.98,
-        originalPrice: 8.79,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202310090932_xb8ft6e2hg.jpg',
-        category: 'Cervejas',
-        volume: 'Lata 269ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Long Neck Becks Puro Malte 330ml',
-        price: 15.98,
-        originalPrice: 17.78,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192233_twmwdvkwwi8.jpg',
-        category: 'Cervejas',
-        volume: 'Lata 330ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Pilsen Skol 269ml',
-        price: 5.76,
-        originalPrice: 7.59,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202303161512_4yo5ilpr8yp.jpg',
-        category: 'Cervejas',
-        volume: 'Lata 269ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Pure Gold Sem Glúten Long Neck Stella Artois 330ml',
-        price: 13.32,
-        originalPrice: 15.78,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202307181409_43yb1eo953i.jpg',
-        category: 'Cervejas',
-        volume: 'Lata 330ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Spaten Puro Malte 350ml Lata',
-        price: 10.63,
-        originalPrice: 13.78,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202501091044_x9xys8n0yif.png',
-        category: 'Cervejas',
-        volume: 'Lata 269ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Kit Cerveja Weissbier E Dunkel Paulaner Munchen 500ml',
-        price: 175.00,
-        originalPrice: 210.78,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202406200858_u6zfq9czspb.png',
-        category: 'Cervejas',
-        volume: 'Kit 500ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Petra Pilsen 269ml',
-        price: 5.99,
-        originalPrice: 7.00,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192137_drz235sz2bb.jpg',
-        category: 'Cervejas',
-        volume: 'Lata 269ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Cerveja Alemã Lemon Radler Paulaner 500ml',
-        price: 19.70,
-        originalPrice: 27.00,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202305251055_3dgznbgno98.jpg',
-        category: 'Cervejas',
-        volume: 'Lata 500ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-       {
-        id: 'antarctica-original',
-        name: 'Skol Beats Senses 269ml',
-        price: 7.96,
-        originalPrice: 15.98,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190049_1skamfdgwez.jpg',
-        category: 'Cervejas',
-        volume: 'Lata 269ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'becks',
-        name: 'Cerveja Becks 350ml',
-        price: 10.63,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190248_sexk6xc1y9o.jpg',
-        category: 'Cervejas',
-        volume: 'Embalagem 350ml',
-        inStock: true,
-        isAlcoholic: true,
-        temperature: 'gelada'
-      }
-    ]
-  },
-  {
-    id: 'refrigerantes',
-    name: 'Refrigerantes',
-    products: [
-      {
-        id: 'coca-cola-310ml',
-        name: 'Coca-Cola Original 2,5l',
-        price: 27.48,
-        description: 'Garrafa 2,5l',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192201_6gu6msq5pt.jpg',
-        category: 'Refrigerantes',
-        volume: 'Garrafa 2,5l',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'coca-cola-310ml',
-        name: "Drink Pronto Jack Daniel's Com Coca-Cola Jack And Coke 350ml",
-        price: 24.98,
-        description: 'Lata 350ml',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202407101505_dwwhshkx01v.png',
-        category: 'Refrigerantes',
-        volume: 'Lata 350ml',
-        inStock: true,
-        temperature: 'gelada'
-      },      
-      {
-        id: 'coca-cola-310ml',
-        name: 'Fanta Uva 2l',
-        price: 16.98,
-        description: 'Garrafa 2l',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210182322_001h617rxy10e.jpg',
-        category: 'Refrigerantes',
-        volume: 'Garrafa 2l',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'coca-cola-310ml',
-        name: 'Refrigerante Laranja Sukita 2l',
-        price: 12.00,
-        description: 'Garrafa 2l',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202310240829_dd52xyzfea.jpg',
-        category: 'Refrigerantes',
-        volume: 'Garrafa 2l',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'coca-cola-310ml',
-        name: 'Refrigerante Limão H2oh Limão 500ml',
-        price: 10.22,
-        description: 'Garrafa 500ml',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190033_3klbup9pcb7.jpg',
-        category: 'Refrigerantes',
-        volume: 'Garrafa 500ml',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'coca-cola-310ml',
-        name: 'Refrigerante Original Coca Cola 2l',
-        price: 23.00,
-        description: 'Garrafa 2l',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202411271113_a4gb5i2eei5.png',
-        category: 'Refrigerantes',
-        volume: 'Garrafa 2l',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'coca-cola-310ml',
-        name: 'Refrigerante Pepsi Garrafa 2,5l',
-        price: 18.88,
-        description: 'Garrafa 2l',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202501281118_la36dmcgrpj.png',
-        category: 'Refrigerantes',
-        volume: 'Garrafa 2l',
-        inStock: true,
-        temperature: 'gelada'
-      },      
-      {
-        id: 'coca-cola-310ml',
-        name: 'Coca-Cola Original 310ml',
-        price: 7.18,
-        description: 'Lata 310ml',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202410021501_608nw0x48jk.jpeg',
-        category: 'Refrigerantes',
-        volume: 'Lata 310ml',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'pepsi-zero',
-        name: 'Refrigerante de Cola Zero Pepsi 350ml',
-        price: 6.38,
-        description: 'Lata 350ml',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210200247_gz6n8ey2rgs.jpg',
-        category: 'Refrigerantes',
-        volume: 'Lata 350ml',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'fanta-laranja',
-        name: 'Fanta Laranja 2l',
-        price: 18.58,
-        description: 'Garrafa 2l',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210182323_lsf1hzj3mx.jpg',
-        category: 'Refrigerantes',
-        volume: 'Garrafa 2l',
-        inStock: true,
-        temperature: 'gelada'
-      }
-    ]
-  },
-  {
-    id: 'energeticos',
-    name: 'Energéticos',
-    products: [
-      {
-        id: 'red-bull',
-        name: 'Energético Red Bull Energy Drink 250 Ml',
-        price: 18.98,
-        description: 'Lata 250ml',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202408281002_2paju92uril.png',
-        category: 'Energéticos',
-        volume: 'Lata 250ml',
-        inStock: true,
-        temperature: 'gelada'
-      },   
-      {
-        id: 'red-bull',
-        name: 'Energético Baly Melancia 2l',
-        price: 18.98,
-        description: 'Garrafa 2l',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190012_hbace64jn2t.jpg',
-        category: 'Energéticos',
-        volume: 'Garrafa 2l',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'red-bull',
-        name: 'Energético Frutas Tropicais Baly 2l',
-        price: 23.98,
-        description: 'Garrafa 2l',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202410082019_t5mgyavn06q.jpeg',
-        category: 'Energéticos',
-        volume: 'Garrafa 2l',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'baly-tradicional',
-        name: 'Energético Tradicional Baly 2l',
-        price: 18.98,
-        originalPrice: 19.98,
-        description: 'Garrafa 2l',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202305190948_0qdp4letz0b.jpg',
-        category: 'Energéticos',
-        volume: 'Garrafa 2l',
-        inStock: true,
-        temperature: 'gelada'
-      }
-    ]
-  },
-  {
-    id: 'aguas',
-    name: 'Águas',
-    products: [
-      {
-        id: 'agua-sao-lourenco',
-        name: 'Água Mineral Sem Gás São Lourenço 1260ml',
-        price: 11.80,
-        originalPrice: 12.90,
-        description: 'Garrafa 1260ml',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210182335_vdii0k0tel.jpg',
-        category: 'Águas',
-        volume: 'Garrafa 1260ml',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'agua-sao-lourenco',
-        name: 'Água Mineral Sem Gás São Lourenço 300ml',
-        price: 5.13,
-        originalPrice: 5.78,
-        description: 'Garrafa 1260ml',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190105_676mevqbvj3.jpg',
-        category: 'Águas',
-        volume: 'Garrafa 300ml',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'agua-sao-lourenco',
-        name: 'Água de Coco Esterilizada Coco Quadrado 200ml',
-        price: 5.75,
-        originalPrice: 5.78,
-        description: 'Embalagem 200ml',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202302061238_ty8s5dss9q.jpg',
-        category: 'Águas',
-        volume: 'Embalagem 200ml',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'agua-sao-lourenco',
-        name: 'Água Mineral Voss 375ml',
-        price: 56.98,
-        originalPrice: 60.89,
-        description: 'Garrafa 375ml',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190247_94p1cqrsl8g.jpg',
-        category: 'Águas',
-        volume: 'Garrafa 1260ml',
-        inStock: true,
-        temperature: 'gelada'
-      },
-      {
-        id: 'agua-crystal',
-        name: 'Água Mineral com Gás Crystal 500ml',
-        price: 4.78,
-        originalPrice: 6.00,
-        description: 'Garrafa 500ml',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202407101432_rvjidl6lan.png',
-        category: 'Águas',
-        volume: 'Garrafa 500ml',
-        inStock: true,
-        temperature: 'gelada'
-      }
-    ]
-  },
-  {
-    id: 'destilados',
-    name: 'Destilados',
-    products: [
-      {
-        id: 'conhaque-domecq',
-        name: 'Conhaque Domecq 1l',
-        price: 100.00,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192201_rxehwivheqh.jpg',
-        category: 'Destilados',
-        volume: 'Garrafa 1l',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'conhaque-dreher',
-        name: 'Conhaque Dreher 900ml',
-        price: 38.98,
-        originalPrice: 49.80,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202310021842_53yodnomjyg.jpg',
-        category: 'Destilados',
-        volume: 'Garrafa 900ml',
-        inStock: true,
-        isAlcoholic: true
-      }
-    ]
-  },
-  {
-    id: 'gin',
-    name: 'Gin',
-    products: [
-      {
-        id: 'gin-apogee',
-        name: 'Gin Apogee 1l',
-        price: 103.27,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202303081317_upta0dhjtjp.jpg',
-        category: 'Gin',
-        volume: 'Garrafa 1l',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'gin-apogee',
-        name: 'Gin Brasileiro Apogee Negroni 1l',
-        price: 103.27,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202211091212_rh55gss6rgr.jpg',
-        category: 'Gin',
-        volume: 'Garrafa 1l',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'gin-apogee',
-        name: 'Gin London Dry de Citrus Apogee 1l',
-        price: 103.27,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202305272109_tntws91nbkp.jpg',
-        category: 'Gin',
-        volume: 'Garrafa 1l',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'gin-apogee',
-        name: 'Gin Eternity 900ml',
-        price: 49.80,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210181007_kh7ljq82ule.jpg',
-        category: 'Gin',
-        volume: 'Garrafa 900ml',
-        inStock: true,
-        isAlcoholic: true
-      },     
-      {
-        id: 'gin-apogee',
-        name: 'Gin Seagers 980ml',
-        price: 103.27,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210200052_zrpe8xchln.jpg',
-        category: 'Gin',
-        volume: 'Garrafa 980ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'gin-rocks',
-        name: 'Gin Rocks Garrafa 1l',
-        price: 71.80,
-        originalPrice: 118.29,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202301021547_8sxhwor8wkd.jpg',
-        category: 'Gin',
-        volume: 'Garrafa 1l',
-        inStock: true,
-        isAlcoholic: true
-      }
-    ]
-  },   
-  {
-    id: 'whisky',
-    name: 'Whisky',
-    products: [
-      {
-        id: 'whisky-grants',
-        name: 'Licor de Whisky Escocês Passport Honey 670ml',
-        price: 191.25,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210182302_5lhqdht6z49.jpg',
-        category: 'Whisky',
-        volume: 'Garrafa 670ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'whisky-bells',
-        name: 'Whisky Bell\'s 700ml',
-        price: 131.78,
-        originalPrice: 150.00,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_low/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202212050852_qzkp9gshnmf.jpg',
-        category: 'Whisky',
-        volume: 'Garrafa 700ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'whisky-grants',
-        name: 'Whisky Black & White 700ml',
-        price: 162.25,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190304_1is55ds9af3.jpg',
-        category: 'Whisky',
-        volume: 'Garrafa 700ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'whisky-grants',
-        name: 'Whisky Chanceler Garrafa 1l',
-        price: 75.00,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190158_74cjk1bb6jq.jpg',
-        category: 'Whisky',
-        volume: 'Garrafa 1l',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'whisky-grants',
-        name: 'Whisky Escocês Passport Scotch 1l',
-        price: 137.25,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202502141304_qs63aj60e9a.jpeg',
-        category: 'Whisky',
-        volume: 'Garrafa 1l',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'whisky-grants',
-        name: 'Whisky Finest Ballantines 750ml',
-        price: 172.25,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210202242_hlj5qwgjoh9.jpg',
-        category: 'Whisky',
-        volume: 'Garrafa 750ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'whisky-grants',
-        name: 'Whisky Johnnie Walker Red Label Garrafa 1 Litro',
-        price: 249.75,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180410_2hnui47v0mx.jpg',
-        category: 'Whisky',
-        volume: 'Garrafa 1l',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'whisky-grants',
-        name: 'Whisky White Horse 500ml',
-        price: 97.25,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202301251147_bn3iotc9i9.jpg',
-        category: 'Whisky',
-        volume: 'Garrafa 500ml',
-        inStock: true,
-        isAlcoholic: true
-      },
-      {
-        id: 'whisky-bells',
-        name: 'Whisky Grants Family Reserve Scotch Whiskey 8 Anos Garrafa 1l',
-        price: 131.78,
-        originalPrice: 150.00,
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210182302_5lhqdht6z49.jpg',
-        category: 'Whisky',
-        volume: 'Garrafa 1l',
-        inStock: true,
-        isAlcoholic: true
-      }
-    ]
-  }
+  },,
 ];
 
 export const HomePage: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('tabacaria');
+  const [selectedCategory, setSelectedCategory] = useState<string>('destaques');
   const searchQuery = useSearchStore(state => state.query);
 
   const allCategories = useMemo(() => {
-    const allProducts = productCategories.flatMap(category => category.products);
+    const allProducts = productCategories.filter(category => category.id !== 'destaques').flatMap(category => category.products);
     return [
       ...productCategories,
       {
@@ -1225,47 +1166,14 @@ export const HomePage: React.FC = () => {
                 {product.volume && (
                   <p className="text-sm text-gray-500 mb-4">{product.volume}</p>
                 )}
-                <div className="flex items-center justify-between">
-                  <div>
-                    {!product.isTabacco && (
-                      <>
-                        <span className="text-2xl font-bold text-red-900">
-                          R$ {product.price?.toFixed(2)}
-                        </span>
-                        {product.originalPrice && (
-                          <span className="ml-2 text-sm text-gray-500 line-through">
-                            R$ {product.originalPrice.toFixed(2)}
-                          </span>
-                        )}
-                      </>
-                    )}
-                    {product.isTabacco && (
-                      <span className="text-xl font-bold text-green-600">
-                        Consultar preço
-                      </span>
-                    )}
-                  </div>
+                <div className="flex items-center justify-end">
                   <a
-                    href={product.isTabacco 
-                      ? `https://wa.me/5511970603441?text=${encodeURIComponent('Quero pedir produto de tabacaria: ' + product.name)}`
-                      : "https://www.ifood.com.br/delivery/sao-paulo-sp/adega-radio-tatuape-fm-24-horas-vila-regente-feijo/29aa6191-cf23-4569-a8c3-d7bd66d877b5"
-                    }
+                    href={`https://wa.me/5511970603441?text=${encodeURIComponent('Quero pedir: ' + product.name)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`px-4 py-2 rounded-lg transition inline-block text-center ${
-                      product.inStock
-                        ? product.isTabacco 
-                          ? 'bg-green-600 text-white hover:bg-green-700' 
-                          : 'bg-red-900 text-white hover:bg-red-800'
-                        : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                    }`}
+                    className="px-4 py-2 rounded-lg transition inline-block text-center bg-green-600 text-white hover:bg-green-700"
                   >
-                    {!product.inStock 
-                      ? 'Esgotado' 
-                      : product.isTabacco 
-                        ? 'Pedir pelo WhatsApp' 
-                        : 'Pedir no iFood'
-                    }
+                    Pedir pelo WhatsApp
                   </a>
                 </div>
               </div>
