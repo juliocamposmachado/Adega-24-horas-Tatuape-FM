@@ -1087,6 +1087,34 @@ export const HomePage: React.FC = () => {
   });
   const [localizacao, setLocalizacao] = useState('');
   const [erroForm, setErroForm] = useState('');
+  // Trava do Pix (Julio, 30/12/2026): enquanto o Pix não for confirmado,
+  // NÃO aparece botão de WhatsApp nem botão de recolha Uber. Os dois só
+  // abrem depois da confirmação. Hoje a confirmação é manual (a Adega
+  // confirma o recebimento e o cliente libera aqui); o Pix automático
+  // ainda falta: chave Pix da Adega + servidor gerando QR e confirmando
+  // por webhook. Sem chave inventada e sem a chave da Jukebox (da rádio).
+  // Recolha Uber: rota já preenchida, engenharia provada no aparelho do
+  // Julio em 30/12/2026, sem API.
+  const [etapaPix, setEtapaPix] = useState<{ produto: string; destino: string; coords: string; mensagem: string; entrega: boolean; codigo: string } | null>(null);
+  const [pixConfirmado, setPixConfirmado] = useState(false);
+
+  const urlUber = (destino: string, coords: string) => {
+    const p = new URLSearchParams();
+    p.set('action', 'setPickup');
+    // Recolha: endereço público da Adega (o mesmo do cadastro público do site).
+    p.set('pickup[latitude]', '-23.5505');
+    p.set('pickup[longitude]', '-46.5705');
+    p.set('pickup[nickname]', 'Adega 24 Horas Rádio Tatuapé FM');
+    p.set('pickup[formatted_address]', 'Rua Dante Pellacani, 92 - Vila Regente Feijó, São Paulo - SP, 03334-070');
+    const m = coords.match(/q=(-?[\d.]+),(-?[\d.]+)/);
+    if (m) {
+      p.set('dropoff[latitude]', m[1]);
+      p.set('dropoff[longitude]', m[2]);
+    }
+    p.set('dropoff[nickname]', 'Destino do cliente');
+    p.set('dropoff[formatted_address]', destino);
+    return `https://m.uber.com/ul/?${p.toString()}`;
+  };
 
   const campo = (nome: string, valor: string | boolean) =>
     setForm((f: typeof form) => ({ ...f, [nome]: valor }));
@@ -1127,7 +1155,23 @@ export const HomePage: React.FC = () => {
     }
     if (localizacao) linhas.push(`Minha localização: ${localizacao}`);
     if (form.observacao) linhas.push(`Observação: ${form.observacao}`);
-    window.open(`https://wa.me/5511970603441?text=${encodeURIComponent(linhas.join('\n'))}`, '_blank');
+    if (form.entrega === 'entrega') linhas.push('Vou pedir a recolha pelo Uber aqui pelo site.');
+    const codigo = Math.random().toString(36).slice(2, 8).toUpperCase();
+    linhas.push(`Código do pedido: ${codigo}`);
+    linhas.push('Pix confirmado pela Adega.');
+    // Nada é enviado ainda: primeiro a etapa Pix. WhatsApp e Uber só
+    // aparecem depois da confirmação do Pix.
+    setPixConfirmado(false);
+    setEtapaPix({
+      produto: pedidoProduto.name,
+      destino: form.entrega === 'entrega'
+        ? `${form.rua}, ${form.numero}${form.complemento ? ' - ' + form.complemento : ''} - ${form.bairro}, São Paulo - SP${form.cep ? ', ' + form.cep : ''}`
+        : 'Retirada na Adega',
+      coords: localizacao,
+      mensagem: linhas.join('\n'),
+      entrega: form.entrega === 'entrega',
+      codigo,
+    });
     setPedidoProduto(null);
   };
 
@@ -1249,7 +1293,7 @@ export const HomePage: React.FC = () => {
               <button type="button" onClick={() => setPedidoProduto(null)} className="text-2xl leading-none px-2" aria-label="Fechar">×</button>
             </div>
             <p className="font-medium mb-1">{pedidoProduto.name}</p>
-            <p className="text-sm text-gray-500 mb-4">Preencha uma vez — fica guardado no seu aparelho para o próximo pedido. Ao enviar, abre o WhatsApp com tudo escrito.</p>
+            <p className="text-sm text-gray-500 mb-4">Preencha uma vez — fica guardado no seu aparelho para o próximo pedido. Depois vem a etapa do Pix: o envio pelo WhatsApp e a recolha só liberam com o Pix confirmado.</p>
 
             <label className="block text-sm font-medium mb-3">Quantidade
               <input type="number" min="1" value={form.quantidade} onChange={(e) => campo('quantidade', e.target.value)} className="mt-1 w-24 border rounded-lg px-3 py-2" />
@@ -1312,9 +1356,83 @@ export const HomePage: React.FC = () => {
             {erroForm && <p className="text-red-700 font-medium mb-3">{erroForm}</p>}
 
             <button type="submit" className="w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700">
-              Enviar pedido pelo WhatsApp
+              Continuar para o Pix
             </button>
           </form>
+        </div>
+      )}
+
+      {etapaPix && (
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-end md:items-center justify-center p-0 md:p-4" onClick={() => setEtapaPix(null)}>
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white text-gray-900 w-full max-w-lg rounded-t-2xl md:rounded-2xl p-5"
+          >
+            <div className="flex items-start justify-between gap-3 mb-1">
+              <h3 className="text-xl font-bold">{pixConfirmado ? 'Pix confirmado ✓' : 'Etapa do Pix'}</h3>
+              <button type="button" onClick={() => setEtapaPix(null)} className="text-2xl leading-none px-2" aria-label="Fechar">×</button>
+            </div>
+            <p className="font-medium mb-1">{etapaPix.produto}</p>
+            <p className="text-sm text-gray-600 mb-4">
+              Código do pedido: <strong>{etapaPix.codigo}</strong><br />
+              <strong>Destino:</strong> {etapaPix.destino}
+            </p>
+
+            {!pixConfirmado && (
+              <>
+                <p className="text-sm text-gray-600 mb-4">
+                  Faça o Pix combinado com a Adega informando o código do pedido.
+                  O envio do pedido pelo WhatsApp e a recolha só liberam depois
+                  que a Adega confirmar o recebimento do Pix.
+                </p>
+                <p className="text-sm font-medium text-amber-700 mb-4">⏳ Aguardando confirmação do Pix…</p>
+                <button
+                  type="button"
+                  onClick={() => setPixConfirmado(true)}
+                  className="w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700"
+                >
+                  A Adega confirmou meu Pix — liberar
+                </button>
+              </>
+            )}
+
+            {pixConfirmado && (
+              <>
+                <p className="text-sm text-gray-600 mb-4">
+                  Agora envie o pedido e, se for entrega, peça a recolha: o Uber abre
+                  com a rota já preenchida — recolha na Adega, destino no seu endereço.
+                  É só olhar e confirmar lá dentro.
+                </p>
+                <a
+                  href={`https://wa.me/5511970603441?text=${encodeURIComponent(etapaPix.mensagem)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full bg-green-600 text-white text-center text-lg font-bold py-4 rounded-lg hover:bg-green-700 mb-3"
+                >
+                  Enviar pedido pelo WhatsApp
+                </a>
+                {etapaPix.entrega && (
+                  <>
+                    <a
+                      href={urlUber(etapaPix.destino, etapaPix.coords)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block w-full bg-black text-white text-center text-lg font-bold py-4 rounded-lg hover:bg-gray-900"
+                    >
+                      Pedir recolha no Uber — rota já preenchida
+                    </a>
+                    <p className="text-xs text-gray-500 mt-3">
+                      A confirmação final é sua, dentro do Uber, e a corrida é cobrada no seu aplicativo.
+                    </p>
+                  </>
+                )}
+              </>
+            )}
+
+            <button type="button" onClick={() => setEtapaPix(null)} className="w-full mt-4 py-3 rounded-lg border border-gray-300 font-medium">
+              Voltar ao cardápio
+            </button>
+          </div>
         </div>
       )}
     </div>
