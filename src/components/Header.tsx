@@ -42,8 +42,7 @@ export const Header: React.FC = () => {
                 alt="Rádio Tatuapé FM — Open 24 Hours"
                 className="h-10 w-10 shrink-0 rounded-full object-cover"
               />
-              <span className="text-base font-bold hidden md:inline">Adega Rádio Tatuapé FM</span>
-              <span className="text-base font-bold md:hidden">Adega 24 Horas</span>
+              <span className="text-sm md:text-base font-bold leading-tight">Adega Rádio Tatuapé FM</span>
             </Link>
 
             <div className="flex-1 max-w-md mx-8 hidden md:block">
