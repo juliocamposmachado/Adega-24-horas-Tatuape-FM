@@ -34,12 +34,12 @@ export const Header: React.FC = () => {
         <meta name="description" content="Sua adega 24 horas na Zona Leste de São Paulo. Cervejas geladas, destilados e bebidas. Peça pelo WhatsApp. Delivery rápido e ambiente acolhedor." />
       </Helmet>
       <header className="bg-gray-800 text-gray-100 shadow-lg">
-        <div className="container mx-auto px-4 py-4">
+        <div className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center space-x-2">
-              <Wine size={32} />
-              <span className="text-xl font-bold hidden md:inline">Adega Rádio Tatuapé FM</span>
-              <span className="text-xl font-bold md:hidden">Adega RT</span>
+              <Wine size={22} className="text-red-400" />
+              <span className="text-base font-bold hidden md:inline">Adega Rádio Tatuapé FM</span>
+              <span className="text-base font-bold md:hidden">Adega 24 Horas</span>
             </Link>
 
             <div className="flex-1 max-w-md mx-8 hidden md:block">
@@ -60,7 +60,7 @@ export const Header: React.FC = () => {
             <div className="flex items-center space-x-4">
               <button
                 onClick={openRadioStream}
-                className="animate-pulse bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors hidden md:flex items-center gap-2"
+                className="bg-green-600 text-white px-3 py-1.5 text-sm rounded-full hover:bg-green-700 transition-colors hidden md:flex items-center gap-2"
               >
                 <Radio size={20} />
                 <span className="font-medium">Ouça ao Vivo</span>
@@ -70,7 +70,7 @@ export const Header: React.FC = () => {
                 href="https://wa.me/5511970603441?text=Quero%20pedir%20na%20Adega%2024%20Horas"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="animate-pulse bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors hidden md:flex items-center gap-2"
+                className="bg-green-600 text-white px-3 py-1.5 text-sm rounded-full hover:bg-green-700 transition-colors hidden md:flex items-center gap-2"
               >
                 <span className="font-medium">Pedir pelo WhatsApp</span>
               </a>
@@ -118,7 +118,7 @@ export const Header: React.FC = () => {
             <div className="flex gap-2 mt-4">
               <button
                 onClick={openRadioStream}
-                className="flex-1 animate-pulse bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
+                className="flex-1 bg-green-600 text-white px-3 py-1.5 text-sm rounded-full hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
               >
                 <Radio size={20} />
                 <span className="font-medium">Ouça ao Vivo</span>
@@ -127,7 +127,7 @@ export const Header: React.FC = () => {
                 href="https://wa.me/5511970603441?text=Quero%20pedir%20na%20Adega%2024%20Horas"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 animate-pulse bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
+                className="flex-1 bg-green-600 text-white px-3 py-1.5 text-sm rounded-full hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
               >
                 <span className="font-medium">Pedir pelo WhatsApp</span>
               </a>

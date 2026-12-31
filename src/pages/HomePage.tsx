@@ -1252,13 +1252,13 @@ export const HomePage: React.FC = () => {
 
   return (
     <div>
-      <section className="my-20 text-center px-4 max-w-4xl mx-auto">
-        <h1 className="text-6xl font-extrabold text-red-900 mb-12 text-center">
+      <section className="my-8 text-center px-4 max-w-3xl mx-auto">
+        <h1 className="text-3xl md:text-4xl font-extrabold text-red-500 mb-5 text-center">
           Bem-vindo à Adega Rádio Tatuapé FM
         </h1>
-        <div className="bg-red-900 text-white rounded-xl shadow-lg p-12 mb-20 text-center">
-          <h2 className="text-4xl font-bold mb-8">🌟 Entrega 24 Horas!</h2>
-          <p className="text-2xl font-medium">
+        <div className="bg-red-900/90 text-white rounded-2xl shadow-lg p-6 mb-8 text-center">
+          <h2 className="text-2xl font-bold mb-2">🌟 Entrega 24 Horas!</h2>
+          <p className="text-base text-red-100">
             As melhores bebidas da região com entrega em toda São Paulo.
           </p>
         </div>
@@ -1281,10 +1281,10 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
           {filteredProducts.map(product => (
             <div key={product.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="relative h-60 overflow-hidden">
+              <div className="relative h-36 md:h-44 overflow-hidden">
                 <img
                   src={product.imageUrl}
                   alt={product.name}
@@ -1301,29 +1301,29 @@ export const HomePage: React.FC = () => {
                   </div>
                 )}
               </div>
-              <div className="p-4">
-                <h3 className="text-xl font-semibold mb-2 text-gray-900">{product.name}</h3>
-                <p className="text-gray-600 mb-2">{product.description}</p>
+              <div className="p-3">
+                <h3 className="text-sm md:text-base font-semibold mb-1 text-gray-900 leading-snug">{product.name}</h3>
+                <p className="text-xs md:text-sm text-gray-600 mb-1 line-clamp-2">{product.description}</p>
                 {product.volume && (
-                  <p className="text-sm text-gray-500 mb-4">{product.volume}</p>
+                  <p className="text-xs text-gray-500 mb-2">{product.volume}</p>
                 )}
                 {typeof product.price === 'number' ? (
-                  <p className="text-2xl font-bold text-gray-900 mb-3">R$ {product.price.toFixed(2).replace('.', ',')}</p>
+                  <p className="text-lg font-bold text-gray-900 mb-2">R$ {product.price.toFixed(2).replace('.', ',')}</p>
                 ) : (
                   <p className="text-sm font-medium text-amber-700 mb-3">Preço a confirmar com a Adega</p>
                 )}
                 <div className="flex items-center justify-end gap-2">
                   {qtdNoCarrinho(product) > 0 ? (
                     <div className="flex items-center gap-2">
-                      <button onClick={() => mudarQtd(product, -1)} className="w-10 h-10 rounded-lg bg-gray-200 text-gray-900 text-xl font-bold" aria-label="Tirar um">−</button>
+                      <button onClick={() => mudarQtd(product, -1)} className="w-8 h-8 rounded-lg bg-gray-200 text-gray-900 text-lg font-bold" aria-label="Tirar um">−</button>
                       <span className="font-bold text-gray-900 min-w-6 text-center">{qtdNoCarrinho(product)} no carrinho</span>
-                      <button onClick={() => mudarQtd(product, 1)} className="w-10 h-10 rounded-lg bg-green-600 text-white text-xl font-bold" aria-label="Adicionar mais um">+</button>
+                      <button onClick={() => mudarQtd(product, 1)} className="w-8 h-8 rounded-lg bg-green-600 text-white text-lg font-bold" aria-label="Adicionar mais um">+</button>
                     </div>
                   ) : (
                     product.inStock ? (
                     <button
                       onClick={() => adicionar(product)}
-                      className="px-4 py-2 rounded-lg transition inline-block text-center bg-green-600 text-white hover:bg-green-700 font-medium"
+                      className="px-3 py-1.5 text-sm rounded-lg transition inline-block text-center bg-green-600 text-white hover:bg-green-700 font-medium"
                     >
                       Adicionar ao carrinho
                     </button>
@@ -1341,7 +1341,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {totalItens > 0 && !carrinhoAberto && !pedidoAberto && !etapaPix && (
-        <button onClick={() => setCarrinhoAberto(true)} className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:w-96 z-40 bg-green-600 text-white text-lg font-bold py-4 rounded-xl shadow-2xl hover:bg-green-700">
+        <button onClick={() => setCarrinhoAberto(true)} className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:w-80 z-40 bg-green-600 text-white text-base font-bold py-3 rounded-xl shadow-2xl hover:bg-green-700">
           🛒 Carrinho: {totalItens} {totalItens === 1 ? 'item' : 'itens'}{totalCarrinho > 0 ? ` • R$ ${fmt(totalCarrinho)}` : ''} — Ver carrinho
         </button>
       )}
