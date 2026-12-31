@@ -965,10 +965,11 @@ const productCategories: ProductCategory[] = [
     products: [
       // Cigarros — correção do Julio 30/12/2026: só Rothmans Branco
       // Global (maço azul); os outros cigarros estão em falta e saíram
-      // do cardápio. Preço não confirmado: fica "preço a confirmar".
+      // do cardápio. Preço ditado pelo Julio 30/12/2026: R$ 20.
       {
         id: 'rothmans-branco-global',
         name: 'Rothmans Branco Global',
+        price: 20,
         description: 'Maço azul. Produto para maiores de 18 anos',
         imageUrl: capaAdega,
         category: 'Tabacaria',
