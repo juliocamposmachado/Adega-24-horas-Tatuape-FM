@@ -49,7 +49,17 @@ function App() {
                     </div>
                   </div>
                 </div>
-                <p className="text-center text-[11px] text-gray-500 mt-5">Parceiros: Uber • Mercado Pago</p>
+                <div className="text-center mt-5">
+                  <a
+                    href="https://www.ifood.com.br/delivery/sao-paulo-sp/adega-24-horas-radio-tatuape-fm-vila-regente-feijo/7240887e-98ba-45e3-a55a-2ad2667f82a2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block text-xs text-gray-600 border border-gray-300 rounded-full px-4 py-1.5 hover:border-red-400 hover:text-red-600 transition-colors"
+                  >
+                    Prefere comprar pelo iFood? Pedir no iFood
+                  </a>
+                </div>
+                <p className="text-center text-[11px] text-gray-500 mt-4">Parceiros: Uber • Mercado Pago</p>
               </footer>
               <CookieConsent />
               <InstallPWA />
