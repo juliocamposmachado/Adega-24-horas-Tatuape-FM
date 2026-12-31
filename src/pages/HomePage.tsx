@@ -963,67 +963,14 @@ const productCategories: ProductCategory[] = [
     id: 'tabacaria',
     name: 'Tabacaria',
     products: [
-      // Cigarros
+      // Cigarros — correção do Julio 30/12/2026: só Rothmans Branco
+      // Global (maço azul); os outros cigarros estão em falta e saíram
+      // do cardápio. Preço não confirmado: fica "preço a confirmar".
       {
-        id: 'marlboro',
-        name: 'Marlboro',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://www.ciggiesworld.ch/wp-content/uploads/2017/07/Marlboro-Red-Premium-Class-Cigarette.jpg',
-        category: 'Tabacaria',
-        volume: 'Maço',
-        inStock: true,
-        isAlcoholic: false,
-        isTabacco: true
-      },
-      {
-        id: 'lucky-strike',
-        name: 'Lucky Strike',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://cigarretetabacaria.com/wp-content/uploads/2023/03/cigarro-lucky-strike-original-blue-box-248927.jpg',
-        category: 'Tabacaria',
-        volume: 'Maço',
-        inStock: true,
-        isAlcoholic: false,
-        isTabacco: true
-      },
-      {
-        id: 'camel',
-        name: 'Camel',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://www.lgatacado.com.br/wp-content/uploads/sites/3994/2023/08/Story-Neon-Moderno-Oferta-de-Produto-17-1.png',
-        category: 'Tabacaria',
-        volume: 'Maço',
-        inStock: true,
-        isAlcoholic: false,
-        isTabacco: true
-      },
-      {
-        id: 'benson-hedges',
-        name: 'Benson & Hedges',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://tpackss.globaltobaccocontrol.org/sites/default/files/styles/500x500/public/2023-11/MEX_MEC_L3_02_003_0_0_2_2.jpg?itok=vAX4otvL',
-        category: 'Tabacaria',
-        volume: 'Maço',
-        inStock: true,
-        isAlcoholic: false,
-        isTabacco: true
-      },
-      {
-        id: 'hollywood',
-        name: 'Hollywood',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://i.pinimg.com/originals/1f/e6/0a/1fe60aad0273e1af182beb2bdd076c10.jpg',
-        category: 'Tabacaria',
-        volume: 'Maço',
-        inStock: true,
-        isAlcoholic: false,
-        isTabacco: true
-      },
-      {
-        id: 'gudang-garam',
-        name: 'Gudang Garam',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://th.bing.com/th/id/R.f1b3cc4504576cf88ce891a35339e64b?rik=Fa5PlTc26rmuww&riu=http%3a%2f%2fmacbeese.com%2fwp-content%2fuploads%2f2014%2f05%2fgduang-garam-professional.jpg&ehk=Mmyr4adFHufT3neZs0cdLi50ig%2bpkDCbNe8Hix4P288%3d&risl=&pid=ImgRaw&r=0',
+        id: 'rothmans-branco-global',
+        name: 'Rothmans Branco Global',
+        description: 'Maço azul. Produto para maiores de 18 anos',
+        imageUrl: capaAdega,
         category: 'Tabacaria',
         volume: 'Maço',
         inStock: true,
@@ -1104,6 +1051,7 @@ const productCategories: ProductCategory[] = [
         imageUrl: 'https://cdn.awsli.com.br/2500x2500/1798/1798617/produto/229392460/mudan-tabacaria-ym45ybu6iz.JPG',
         category: 'Narguile',
         volume: 'Unidade',
+        price: 40,
         inStock: true,
         isAlcoholic: false,
         isTabacco: true
@@ -1115,7 +1063,7 @@ const productCategories: ProductCategory[] = [
         imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_978713-MLB82776496720_032025-O.webp',
         category: 'Narguile',
         volume: 'Caixinha',
-        inStock: true,
+        inStock: false,
         isAlcoholic: false,
         isTabacco: true
       },
@@ -1138,6 +1086,7 @@ const productCategories: ProductCategory[] = [
         imageUrl: 'https://m.media-amazon.com/images/I/51gYzpmuOKL._AC_SL1200_.jpg',
         category: 'Tabacaria',
         volume: 'Unidade',
+        price: 10,
         inStock: true,
         isAlcoholic: false,
         isTabacco: true
@@ -1149,6 +1098,7 @@ const productCategories: ProductCategory[] = [
         imageUrl: 'https://m.media-amazon.com/images/I/61uZ2x7Tq7L._AC_SL1148_.jpg',
         category: 'Tabacaria',
         volume: 'Unidade',
+        price: 10,
         inStock: true,
         isAlcoholic: false,
         isTabacco: true
@@ -1160,6 +1110,7 @@ const productCategories: ProductCategory[] = [
         imageUrl: 'https://m.media-amazon.com/images/I/41Xlxx2SDUL._AC_SY300_SX300_QL70_ML2_.jpg',
         category: 'Tabacaria',
         volume: 'Unidade',
+        price: 10,
         inStock: true,
         isAlcoholic: false,
         isTabacco: true
@@ -1466,12 +1417,18 @@ export const HomePage: React.FC = () => {
                       <button onClick={() => mudarQtd(product, 1)} className="w-10 h-10 rounded-lg bg-green-600 text-white text-xl font-bold" aria-label="Adicionar mais um">+</button>
                     </div>
                   ) : (
+                    product.inStock ? (
                     <button
                       onClick={() => adicionar(product)}
                       className="px-4 py-2 rounded-lg transition inline-block text-center bg-green-600 text-white hover:bg-green-700 font-medium"
                     >
                       Adicionar ao carrinho
                     </button>
+                    ) : (
+                    <span className="px-4 py-2 rounded-lg inline-block text-center bg-gray-300 text-gray-600 font-medium">
+                      Em falta
+                    </span>
+                    )
                   )}
                 </div>
               </div>
