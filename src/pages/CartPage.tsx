@@ -39,15 +39,15 @@ export const CartPage: React.FC = () => {
   if (items.length === 0) {
     return (
       <div className="text-center py-12">
-        <h2 className="text-2xl font-bold mb-4 text-gray-100">Seu carrinho está vazio</h2>
-        <p className="text-gray-300">Adicione alguns produtos para continuar.</p>
+        <h2 className="text-2xl font-bold mb-4 text-gray-900">Seu carrinho está vazio</h2>
+        <p className="text-gray-700">Adicione alguns produtos para continuar.</p>
       </div>
     );
   }
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-8 text-gray-100">Seu Carrinho</h1>
+      <h1 className="text-3xl font-bold mb-8 text-gray-900">Seu Carrinho</h1>
       <div className="bg-white rounded-lg shadow-md p-6">
         {items.map(item => (
           <div key={item.product.id} className="flex items-center py-4 border-b border-gray-200">

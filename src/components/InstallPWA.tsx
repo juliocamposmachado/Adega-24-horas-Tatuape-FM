@@ -38,7 +38,7 @@ export const InstallPWA: React.FC = () => {
       <div className="flex items-center justify-between gap-4">
         <div className="flex-1">
           <h3 className="font-semibold">Instalar App</h3>
-          <p className="text-sm text-gray-100">Adicione à tela inicial para acesso rápido</p>
+          <p className="text-sm text-gray-900">Adicione à tela inicial para acesso rápido</p>
         </div>
         <button
           onClick={handleInstallClick}

@@ -19,7 +19,7 @@ export const CookieConsent: React.FC = () => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-gray-900 text-white p-4 shadow-lg z-50">
+    <div className="fixed bottom-0 left-0 right-0 bg-gray-100 text-white p-4 shadow-lg z-50">
       <div className="container mx-auto flex items-center justify-between">
         <div className="flex-1 pr-4">
           <p className="text-sm">
@@ -37,7 +37,7 @@ export const CookieConsent: React.FC = () => {
           </button>
           <button
             onClick={() => setIsVisible(false)}
-            className="text-gray-400 hover:text-white transition-colors"
+            className="text-gray-500 hover:text-white transition-colors"
           >
             <X size={20} />
           </button>

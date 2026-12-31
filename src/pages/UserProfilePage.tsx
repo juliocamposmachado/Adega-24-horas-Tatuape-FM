@@ -41,12 +41,12 @@ export const UserProfilePage: React.FC = () => {
 
   return (
     <div className="max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold text-gray-100 mb-8">Meu Perfil</h1>
+      <h1 className="text-3xl font-bold text-gray-900 mb-8">Meu Perfil</h1>
       
-      <div className="bg-gray-800 rounded-lg shadow p-6">
+      <div className="bg-white rounded-lg shadow p-6">
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-200">
+            <label htmlFor="name" className="block text-sm font-medium text-gray-800">
               Nome Completo
             </label>
             <input
@@ -55,12 +55,12 @@ export const UserProfilePage: React.FC = () => {
               required
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
+              className="mt-1 block w-full rounded-md bg-gray-100 border-gray-300 text-gray-900 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-200">
+            <label htmlFor="email" className="block text-sm font-medium text-gray-800">
               Email
             </label>
             <input
@@ -69,12 +69,12 @@ export const UserProfilePage: React.FC = () => {
               required
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
+              className="mt-1 block w-full rounded-md bg-gray-100 border-gray-300 text-gray-900 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
             />
           </div>
           
           <div>
-            <label htmlFor="whatsapp" className="block text-sm font-medium text-gray-200">
+            <label htmlFor="whatsapp" className="block text-sm font-medium text-gray-800">
               WhatsApp
             </label>
             <input
@@ -83,15 +83,15 @@ export const UserProfilePage: React.FC = () => {
               required
               value={formData.whatsapp}
               onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
-              className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
+              className="mt-1 block w-full rounded-md bg-gray-100 border-gray-300 text-gray-900 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
             />
           </div>
           
           <div className="space-y-4">
-            <h3 className="text-lg font-medium text-gray-100">Endereço</h3>
+            <h3 className="text-lg font-medium text-gray-900">Endereço</h3>
             
             <div>
-              <label htmlFor="street" className="block text-sm font-medium text-gray-200">
+              <label htmlFor="street" className="block text-sm font-medium text-gray-800">
                 Rua
               </label>
               <input
@@ -100,12 +100,12 @@ export const UserProfilePage: React.FC = () => {
                 required
                 value={formData.address.street}
                 onChange={(e) => updateAddress('street', e.target.value)}
-                className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
+                className="mt-1 block w-full rounded-md bg-gray-100 border-gray-300 text-gray-900 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
               />
             </div>
 
             <div>
-              <label htmlFor="number" className="block text-sm font-medium text-gray-200">
+              <label htmlFor="number" className="block text-sm font-medium text-gray-800">
                 Número
               </label>
               <input
@@ -114,12 +114,12 @@ export const UserProfilePage: React.FC = () => {
                 required
                 value={formData.address.number}
                 onChange={(e) => updateAddress('number', e.target.value)}
-                className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
+                className="mt-1 block w-full rounded-md bg-gray-100 border-gray-300 text-gray-900 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
               />
             </div>
 
             <div>
-              <label htmlFor="neighborhood" className="block text-sm font-medium text-gray-200">
+              <label htmlFor="neighborhood" className="block text-sm font-medium text-gray-800">
                 Bairro
               </label>
               <input
@@ -128,12 +128,12 @@ export const UserProfilePage: React.FC = () => {
                 required
                 value={formData.address.neighborhood}
                 onChange={(e) => updateAddress('neighborhood', e.target.value)}
-                className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
+                className="mt-1 block w-full rounded-md bg-gray-100 border-gray-300 text-gray-900 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
               />
             </div>
 
             <div>
-              <label htmlFor="zipCode" className="block text-sm font-medium text-gray-200">
+              <label htmlFor="zipCode" className="block text-sm font-medium text-gray-800">
                 CEP
               </label>
               <input
@@ -143,7 +143,7 @@ export const UserProfilePage: React.FC = () => {
                 placeholder="00000-000"
                 value={formData.address.zipCode}
                 onChange={(e) => updateAddress('zipCode', e.target.value)}
-                className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
+                className="mt-1 block w-full rounded-md bg-gray-100 border-gray-300 text-gray-900 shadow-sm focus:border-red-500 focus:ring-red-500 sm:text-sm"
               />
             </div>
           </div>

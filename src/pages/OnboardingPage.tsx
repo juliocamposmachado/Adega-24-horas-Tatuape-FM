@@ -65,13 +65,13 @@ export const OnboardingPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-900 py-12 px-4">
+    <div className="min-h-screen bg-gray-100 py-12 px-4">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-white mb-4">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Bem-vindo à Adega Rádio Tatuapé FM
           </h1>
-          <p className="text-xl text-gray-300">
+          <p className="text-xl text-gray-700">
             Aprenda como fazer seu pedido e receber suas bebidas em casa
           </p>
         </div>
@@ -80,17 +80,17 @@ export const OnboardingPage: React.FC = () => {
           {steps.map((step, index) => (
             <div
               key={index}
-              className="bg-gray-800 rounded-lg p-6 shadow-lg transform hover:scale-102 transition-transform"
+              className="bg-white rounded-lg p-6 shadow-lg transform hover:scale-102 transition-transform"
             >
               <div className="flex items-start gap-6">
-                <div className="bg-gray-700 rounded-full p-3">
+                <div className="bg-gray-100 rounded-full p-3">
                   {step.icon}
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white mb-2">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">
                     {step.title}
                   </h3>
-                  <p className="text-gray-300">
+                  <p className="text-gray-700">
                     {step.description}
                   </p>
                 </div>
@@ -99,8 +99,8 @@ export const OnboardingPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="bg-gray-800 rounded-lg p-8 mb-12">
-          <h2 className="text-2xl font-bold text-white mb-8">
+        <div className="bg-white rounded-lg p-8 mb-12">
+          <h2 className="text-2xl font-bold text-gray-900 mb-8">
             Informações Importantes sobre Entregas
           </h2>
           <div className="grid gap-8 md:grid-cols-3">
@@ -111,7 +111,7 @@ export const OnboardingPage: React.FC = () => {
                 </h3>
                 <ul className="space-y-3">
                   {info.items.map((item, itemIndex) => (
-                    <li key={itemIndex} className="text-gray-300 flex items-start gap-2">
+                    <li key={itemIndex} className="text-gray-700 flex items-start gap-2">
                       <span className="text-red-500">•</span>
                       {item}
                     </li>

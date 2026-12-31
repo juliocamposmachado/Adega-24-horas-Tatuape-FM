@@ -20,7 +20,7 @@ function App() {
         <Route
           path="/*"
           element={
-            <div className="min-h-screen bg-gray-900">
+            <div className="min-h-screen bg-gray-100">
               <Header />
               <main className="container mx-auto px-4 py-4">
                 <Routes>
@@ -30,22 +30,22 @@ function App() {
                 </Routes>
               </main>
               
-              <footer className="bg-gray-800 text-gray-200 py-6 mt-10">
+              <footer className="bg-white text-gray-800 py-6 mt-10">
                 <div className="container mx-auto px-4">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
                     <div>
                       <h3 className="text-base font-bold mb-2">Contato</h3>
-                      <p className="text-gray-400">WhatsApp: (11) 97060-3441</p>
-                      <p className="text-gray-400">Email: radiotatuapefm@gmail.com</p>
+                      <p className="text-gray-500">WhatsApp: (11) 97060-3441</p>
+                      <p className="text-gray-500">Email: radiotatuapefm@gmail.com</p>
                     </div>
                     <div>
                       <h3 className="text-base font-bold mb-2">Endereço</h3>
-                      <p className="text-gray-400">Vila Regente Feijó</p>
-                      <p className="text-gray-400">São Paulo - SP</p>
+                      <p className="text-gray-500">Vila Regente Feijó</p>
+                      <p className="text-gray-500">São Paulo - SP</p>
                     </div>
                     <div>
                       <h3 className="text-base font-bold mb-2">Horário de Funcionamento</h3>
-                      <p className="text-gray-400">24 horas - Todos os dias</p>
+                      <p className="text-gray-500">24 horas - Todos os dias</p>
                     </div>
                   </div>
                 </div>

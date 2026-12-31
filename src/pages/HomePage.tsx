@@ -1242,8 +1242,8 @@ export const HomePage: React.FC = () => {
   if (searchQuery && filteredProducts.length === 0) {
     return (
       <div className="text-center py-12">
-        <h2 className="text-2xl font-bold mb-4 text-gray-100">Nenhum produto encontrado</h2>
-        <p className="text-gray-300">
+        <h2 className="text-2xl font-bold mb-4 text-gray-900">Nenhum produto encontrado</h2>
+        <p className="text-gray-700">
           Não encontramos produtos correspondentes à sua busca: "{searchQuery}"
         </p>
       </div>
@@ -1265,7 +1265,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       <section>
-        <div className="flex overflow-x-auto pb-4 mb-6 gap-4">
+        <div className="flex overflow-x-auto py-3 mb-6 gap-3 sticky top-0 z-30 bg-gray-100/95 backdrop-blur border-b border-gray-200">
           {allCategories.map(category => (
             <button
               key={category.id}
@@ -1273,7 +1273,7 @@ export const HomePage: React.FC = () => {
               className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors ${
                 selectedCategory === category.id
                   ? 'bg-red-900 text-white'
-                  : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+                  : 'bg-white text-gray-800 border border-gray-300 hover:bg-gray-200'
               }`}
             >
               {category.name}
@@ -1283,7 +1283,7 @@ export const HomePage: React.FC = () => {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
           {filteredProducts.map(product => (
-            <div key={product.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div key={product.id} className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-lg transition-shadow">
               <div className="relative h-36 md:h-44 overflow-hidden">
                 <img
                   src={product.imageUrl}
@@ -1530,7 +1530,7 @@ export const HomePage: React.FC = () => {
                       href={urlUber(etapaPix.destino, etapaPix.coords)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block w-full bg-black text-white text-center text-lg font-bold py-4 rounded-lg hover:bg-gray-900"
+                      className="block w-full bg-black text-white text-center text-lg font-bold py-4 rounded-lg hover:bg-gray-100"
                     >
                       Pedir recolha no Uber — rota já preenchida
                     </a>
