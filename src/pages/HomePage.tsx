@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchStore } from '../store/searchStore';
 import { Product, ProductCategory } from '../types/Product';
 import capaAdega from '../capaadegaradio.jpg';
@@ -1097,6 +1097,41 @@ export const HomePage: React.FC = () => {
   // Julio em 30/12/2026, sem API.
   const [etapaPix, setEtapaPix] = useState<{ produto: string; destino: string; coords: string; mensagem: string; entrega: boolean; codigo: string } | null>(null);
   const [pixConfirmado, setPixConfirmado] = useState(false);
+  // Pix real (aplicação "Adega 24 Horas"): QR gerado pelo servidor
+  // (/api/pix, chave só na variável de ambiente da Vercel) e trava
+  // liberando sozinha quando o Mercado Pago aprova. Enquanto a chave
+  // não estiver na Vercel, o servidor responde 503 e vale a
+  // confirmação manual atual — nada quebra.
+  const [pixValor, setPixValor] = useState('');
+  const [pixEmail, setPixEmail] = useState('');
+  const [pixQr, setPixQr] = useState<{ id: number; qr_code: string | null; qr_base64: string | null } | null>(null);
+  const [pixEstado, setPixEstado] = useState<'manual' | 'gerando' | 'aguardando' | 'erro'>('manual');
+  const [pixErro, setPixErro] = useState('');
+
+  const gerarPix = async () => {
+    if (!etapaPix) return;
+    setPixEstado('gerando'); setPixErro('');
+    try {
+      const r = await fetch('/api/pix', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ codigo: etapaPix.codigo, valor: Number(pixValor.replace(',', '.')), email: pixEmail, descricao: `Pedido Adega 24 Horas ${etapaPix.codigo} - ${etapaPix.produto}` }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 503) { setPixEstado('manual'); setPixErro('Pix automático ainda não ligado — vale a confirmação manual abaixo.'); return; }
+      if (!r.ok) { setPixEstado('erro'); setPixErro('Não deu para gerar o Pix. Confira valor e e-mail e tente de novo.'); return; }
+      setPixQr(d); setPixEstado('aguardando');
+    } catch { setPixEstado('erro'); setPixErro('Sem conexão para gerar o Pix. Tente de novo.'); }
+  };
+
+  useEffect(() => {
+    if (!pixQr || pixConfirmado) return;
+    const t = setInterval(async () => {
+      try {
+        const r = await fetch(`/api/pix?id=${pixQr.id}`);
+        const d = await r.json().catch(() => ({}));
+        if (d.aprovado) setPixConfirmado(true);
+      } catch { /* tenta de novo no próximo ciclo */ }
+    }, 5000);
+    return () => clearInterval(t);
+  }, [pixQr, pixConfirmado]);
 
   const urlUber = (destino: string, coords: string) => {
     const p = new URLSearchParams();
@@ -1161,7 +1196,7 @@ export const HomePage: React.FC = () => {
     linhas.push('Pix confirmado pela Adega.');
     // Nada é enviado ainda: primeiro a etapa Pix. WhatsApp e Uber só
     // aparecem depois da confirmação do Pix.
-    setPixConfirmado(false);
+    setPixConfirmado(false); setPixQr(null); setPixEstado('manual'); setPixErro(''); setPixValor('');
     setEtapaPix({
       produto: pedidoProduto.name,
       destino: form.entrega === 'entrega'
@@ -1385,14 +1420,36 @@ export const HomePage: React.FC = () => {
                   O envio do pedido pelo WhatsApp e a recolha só liberam depois
                   que a Adega confirmar o recebimento do Pix.
                 </p>
-                <p className="text-sm font-medium text-amber-700 mb-4">⏳ Aguardando confirmação do Pix…</p>
-                <button
-                  type="button"
-                  onClick={() => setPixConfirmado(true)}
-                  className="w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700"
-                >
-                  A Adega confirmou meu Pix — liberar
-                </button>
+                {!pixQr && (
+                  <div className="mb-4 space-y-2">
+                    <input value={pixValor} onChange={(e) => setPixValor(e.target.value)} inputMode="decimal" placeholder="Valor combinado com a Adega (R$)" className="w-full border border-gray-300 rounded-lg px-3 py-3" />
+                    <input value={pixEmail} onChange={(e) => setPixEmail(e.target.value)} type="email" placeholder="Seu e-mail (para o Pix)" className="w-full border border-gray-300 rounded-lg px-3 py-3" />
+                    <button type="button" onClick={gerarPix} disabled={pixEstado === 'gerando'} className="w-full bg-black text-white font-bold py-3 rounded-lg disabled:opacity-50">
+                      {pixEstado === 'gerando' ? 'Gerando Pix…' : 'Gerar Pix'}
+                    </button>
+                  </div>
+                )}
+                {pixQr && (
+                  <div className="mb-4 text-center">
+                    {pixQr.qr_base64 && <img src={`data:image/png;base64,${pixQr.qr_base64}`} alt="QR Code Pix" className="mx-auto w-52 h-52" />}
+                    {pixQr.qr_code && (
+                      <button type="button" onClick={() => navigator.clipboard?.writeText(pixQr.qr_code || '')} className="mt-2 w-full border border-gray-300 font-bold py-3 rounded-lg">
+                        Copiar código Pix
+                      </button>
+                    )}
+                  </div>
+                )}
+                {pixErro && <p className="text-sm text-red-600 mb-3">{pixErro}</p>}
+                <p className="text-sm font-medium text-amber-700 mb-4">⏳ Aguardando confirmação do Pix…{pixQr ? ' A liberação é automática quando o pagamento aprovar.' : ''}</p>
+                {!pixQr && (
+                  <button
+                    type="button"
+                    onClick={() => setPixConfirmado(true)}
+                    className="w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700"
+                  >
+                    A Adega confirmou meu Pix — liberar
+                  </button>
+                )}
               </>
             )}
 
