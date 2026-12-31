@@ -1252,13 +1252,13 @@ export const HomePage: React.FC = () => {
 
   return (
     <div>
-      <section className="my-8 text-center px-4 max-w-3xl mx-auto">
-        <h1 className="text-3xl md:text-4xl font-extrabold text-red-500 mb-5 text-center">
+      <section className="my-3 text-center px-4 max-w-3xl mx-auto">
+        <h1 className="text-lg md:text-xl font-semibold text-gray-800 mb-2 text-center">
           Bem-vindo à Adega Rádio Tatuapé FM
         </h1>
-        <div className="bg-teal-800 text-white rounded-2xl shadow-lg p-6 mb-8 text-center">
-          <h2 className="text-2xl font-bold mb-2">🌟 Entrega 24 Horas!</h2>
-          <p className="text-base text-teal-50">
+        <div className="bg-teal-800 text-white rounded-xl p-3 mb-4 text-center">
+          <h2 className="text-base font-semibold">Entrega 24 Horas</h2>
+          <p className="text-sm text-teal-50">
             As melhores bebidas da região com entrega em toda São Paulo.
           </p>
         </div>
