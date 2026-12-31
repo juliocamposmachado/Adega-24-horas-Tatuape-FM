@@ -12,6 +12,16 @@ const productCategories: ProductCategory[] = [
     name: 'Destaques',
     products: [
       {
+        id: 'produto-teste-2-reais',
+        name: 'Produto Teste — R$ 2,00',
+        price: 2,
+        description: 'TESTE do ciclo de pagamento — não é produto de venda',
+        imageUrl: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="600" height="400" fill="%23111"/><text x="300" y="190" font-family="Arial" font-size="72" font-weight="bold" fill="%23ffd400" text-anchor="middle">TESTE</text><text x="300" y="270" font-family="Arial" font-size="56" fill="%23fff" text-anchor="middle">R$ 2,00</text></svg>',
+        category: 'Destaques',
+        inStock: true,
+        isAlcoholic: false
+      },
+      {
         id: 'destaque-cerveja-budweiser-lata-269ml',
         name: 'Cerveja Budweiser Lata 269ml',
         price: 7.58,
