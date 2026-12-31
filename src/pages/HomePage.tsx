@@ -2,12 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchStore } from '../store/searchStore';
 import { Product, ProductCategory } from '../types/Product';
 import capaAdega from '../capaadegaradio.jpg';
-import { CheckoutOficial } from '../components/CheckoutOficial';
 
-// Chave pública da aplicação Mercado Pago "Adega 24 Horas" (Vercel).
-// Com ela, o checkout é o OFICIAL do Mercado Pago e some a liberação
-// manual. Sem ela, vale o fluxo Pix dormente/manual atual.
-const CHAVE_PUBLICA_MP = (import.meta as any).env?.VITE_MP_ADEGA_PUBLIC_KEY as string | undefined;
 
 // Cardápio atualizado em 28/12/2026 a partir do cardápio do iFood da Adega.
 // Preços do iFood lidos em 30/12/2026. Vinhos Santa Carolina fora do site por ordem do Julio. Tabacaria sem preço no iFood: "Preço a confirmar".
@@ -1195,35 +1190,60 @@ export const HomePage: React.FC = () => {
   // liberando sozinha quando o Mercado Pago aprova. Enquanto a chave
   // não estiver na Vercel, o servidor responde 503 e vale a
   // confirmação manual atual — nada quebra.
-  const [pixEmail, setPixEmail] = useState('');
-  const [pixQr, setPixQr] = useState<{ id: number; qr_code: string | null; qr_base64: string | null } | null>(null);
-  const [pixEstado, setPixEstado] = useState<'manual' | 'gerando' | 'aguardando' | 'erro'>('manual');
-  const [pixErro, setPixErro] = useState('');
+  // Checkout Pro (Julio, 30/12/2026): cliente paga no ambiente/app do
+  // Mercado Pago (saldo, cartão, Pix, boleto), valor preenchido na
+  // preferência, e volta pro site. Pedido guardado no aparelho antes
+  // de sair; na volta, a confirmação é lida da API e destrava sozinha.
+  const [checkoutEstado, setCheckoutEstado] = useState<'pronto' | 'indo' | 'aguardando' | 'manual' | 'erro'>('pronto');
+  const [checkoutErro, setCheckoutErro] = useState('');
 
-  const gerarPix = async () => {
-    if (!etapaPix) return;
-    setPixEstado('gerando'); setPixErro('');
+  const pagarNoMercadoPago = async () => {
+    if (!etapaPix || !etapaPix.total) return;
+    setCheckoutEstado('indo'); setCheckoutErro('');
     try {
-      const r = await fetch('/api/pix', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ codigo: etapaPix.codigo, valor: etapaPix.total, email: pixEmail, descricao: `Pedido Adega 24 Horas ${etapaPix.codigo} - ${etapaPix.produto}` }) });
+      localStorage.setItem('adega-pedido-pendente', JSON.stringify(etapaPix));
+      const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ codigo: etapaPix.codigo, valor: etapaPix.total, produto: etapaPix.produto }) });
       const d = await r.json().catch(() => ({}));
-      if (r.status === 503) { setPixEstado('manual'); setPixErro('Pix automático ainda não ligado — vale a confirmação manual abaixo.'); return; }
-      if (!r.ok) { setPixEstado('erro'); setPixErro('Não deu para gerar o Pix. Confira valor e e-mail e tente de novo.'); return; }
-      setPixQr(d); setPixEstado('aguardando');
-    } catch { setPixEstado('erro'); setPixErro('Sem conexão para gerar o Pix. Tente de novo.'); }
+      if (r.status === 503) { setCheckoutEstado('manual'); setCheckoutErro('Checkout ainda não ligado — vale a confirmação manual abaixo.'); return; }
+      if (!r.ok || !d.init_point) { setCheckoutEstado('erro'); setCheckoutErro('Não deu para abrir o Mercado Pago. Tente de novo.'); return; }
+      window.location.href = d.init_point;
+    } catch { setCheckoutEstado('erro'); setCheckoutErro('Sem conexão para abrir o Mercado Pago. Tente de novo.'); }
   };
 
+  // Volta do Mercado Pago: restaura o pedido guardado e lê a confirmação.
   useEffect(() => {
-    if (!pixQr || pixConfirmado) return;
-    const t = setInterval(async () => {
+    const q = new URLSearchParams(window.location.search);
+    if (!q.get('pagamento')) return;
+    try {
+      const salvo = localStorage.getItem('adega-pedido-pendente');
+      if (salvo) {
+        const pedido = JSON.parse(salvo);
+        if (pedido.codigo === q.get('codigo')) {
+          setEtapaPix(pedido);
+          setCheckoutEstado('aguardando');
+        }
+      }
+    } catch { /* pedido não restaurado */ }
+    window.history.replaceState({}, '', window.location.pathname);
+  }, []);
+
+  useEffect(() => {
+    if (!etapaPix || pixConfirmado || checkoutEstado !== 'aguardando') return;
+    const ler = async () => {
       try {
-        const r = await fetch(`/api/pix?id=${pixQr.id}`);
+        const r = await fetch(`/api/checkout?codigo=${encodeURIComponent(etapaPix.codigo)}`);
         const d = await r.json().catch(() => ({}));
-        if (d.aprovado) setPixConfirmado(true);
+        if (d.aprovado) {
+          setPixConfirmado(true);
+          localStorage.removeItem('adega-pedido-pendente');
+        }
       } catch { /* tenta de novo no próximo ciclo */ }
-    }, 5000);
+    };
+    ler();
+    const t = setInterval(ler, 5000);
     return () => clearInterval(t);
-  }, [pixQr, pixConfirmado]);
+  }, [etapaPix, pixConfirmado, checkoutEstado]);
 
   const urlUber = (destino: string, coords: string) => {
     const p = new URLSearchParams();
@@ -1503,7 +1523,7 @@ export const HomePage: React.FC = () => {
             className="bg-white text-gray-900 w-full max-w-lg rounded-t-2xl md:rounded-2xl p-5"
           >
             <div className="flex items-start justify-between gap-3 mb-1">
-              <h3 className="text-xl font-bold">{pixConfirmado ? 'Pix confirmado ✓' : 'Pagamento — Mercado Pago'}</h3>
+              <h3 className="text-xl font-bold">{pixConfirmado ? 'Pagamento confirmado ✓' : 'Pagamento — Mercado Pago'}</h3>
               <button type="button" onClick={() => setEtapaPix(null)} className="text-2xl leading-none px-2" aria-label="Fechar">×</button>
             </div>
             <p className="font-medium mb-1">{etapaPix.produto}</p>
@@ -1521,36 +1541,22 @@ export const HomePage: React.FC = () => {
                   O envio do pedido pelo WhatsApp e a recolha só liberam depois
                   que a Adega confirmar o recebimento do Pix.
                 </p>
-                {CHAVE_PUBLICA_MP && etapaPix.total ? (
-                  <CheckoutOficial chavePublica={CHAVE_PUBLICA_MP} valor={etapaPix.total} codigo={etapaPix.codigo} produto={etapaPix.produto} onAprovado={() => setPixConfirmado(true)} />
-                ) : null}
-                {!CHAVE_PUBLICA_MP && !pixQr && (
-                  <div className="mb-4 space-y-2">
-                    <input value={pixEmail} onChange={(e) => setPixEmail(e.target.value)} type="email" placeholder="Seu e-mail (para o Pix)" className="w-full border border-gray-300 rounded-lg px-3 py-3" />
-                    <button type="button" onClick={gerarPix} disabled={pixEstado === 'gerando' || !etapaPix.total} className="w-full bg-black text-white font-bold py-3 rounded-lg disabled:opacity-50">
-                      {pixEstado === 'gerando' ? 'Gerando Pix…' : etapaPix.total ? `Pagar R$ ${etapaPix.total.toFixed(2).replace('.', ',')} no Pix` : 'Preço a confirmar'}
-                    </button>
-                  </div>
-                )}
-                {pixQr && (
-                  <div className="mb-4 text-center">
-                    {pixQr.qr_base64 && <img src={`data:image/png;base64,${pixQr.qr_base64}`} alt="QR Code Pix" className="mx-auto w-52 h-52" />}
-                    {pixQr.qr_code && (
-                      <button type="button" onClick={() => navigator.clipboard?.writeText(pixQr.qr_code || '')} className="mt-2 w-full border border-gray-300 font-bold py-3 rounded-lg">
-                        Copiar código Pix
-                      </button>
-                    )}
-                  </div>
-                )}
-                {pixErro && <p className="text-sm text-red-600 mb-3">{pixErro}</p>}
-                <p className="text-sm font-medium text-amber-700 mb-4">⏳ Aguardando confirmação do Pix…{pixQr ? ' A liberação é automática quando o pagamento aprovar.' : ''}</p>
-                {!CHAVE_PUBLICA_MP && !pixQr && (
+                <button type="button" onClick={pagarNoMercadoPago} disabled={checkoutEstado === 'indo' || !etapaPix.total} className="w-full bg-sky-500 text-white text-lg font-bold py-4 rounded-lg hover:bg-sky-600 disabled:opacity-50 mb-3">
+                  {checkoutEstado === 'indo' ? 'Abrindo o Mercado Pago…' : etapaPix.total ? `Pagar R$ ${etapaPix.total.toFixed(2).replace('.', ',')} no Mercado Pago` : 'Preço a confirmar'}
+                </button>
+                <p className="text-sm text-gray-600 mb-4">
+                  Você paga no ambiente do Mercado Pago — saldo, cartão, Pix ou boleto,
+                  valor já preenchido — e volta pra cá. A liberação é automática.
+                </p>
+                {checkoutErro && <p className="text-sm text-red-600 mb-3">{checkoutErro}</p>}
+                <p className="text-sm font-medium text-amber-700 mb-4">⏳ Aguardando confirmação do pagamento…</p>
+                {checkoutEstado === 'manual' && (
                   <button
                     type="button"
                     onClick={() => setPixConfirmado(true)}
                     className="w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700"
                   >
-                    A Adega confirmou meu Pix — liberar
+                    A Adega confirmou meu pagamento — liberar
                   </button>
                 )}
               </>
