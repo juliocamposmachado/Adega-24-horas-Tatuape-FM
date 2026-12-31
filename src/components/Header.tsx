@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, Wine, User as UserIcon, Menu, Radio } from 'lucide-react';
+import { Search, User as UserIcon, Menu, Radio } from 'lucide-react';
 import { useSearchStore } from '../store/searchStore';
 import { Helmet } from 'react-helmet-async';
 import { User } from '../types/User';
@@ -37,7 +37,11 @@ export const Header: React.FC = () => {
         <div className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center space-x-2">
-              <Wine size={22} className="text-red-400" />
+              <img
+                src="/logo-adega-24h.png"
+                alt="Rádio Tatuapé FM — Open 24 Hours"
+                className="h-10 w-10 shrink-0 rounded-full object-cover"
+              />
               <span className="text-base font-bold hidden md:inline">Adega Rádio Tatuapé FM</span>
               <span className="text-base font-bold md:hidden">Adega 24 Horas</span>
             </Link>
