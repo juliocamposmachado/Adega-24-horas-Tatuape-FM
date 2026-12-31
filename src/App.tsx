@@ -40,8 +40,8 @@ function App() {
                     </div>
                     <div>
                       <h3 className="text-base font-bold mb-2">Endereço</h3>
-                      <p className="text-gray-500">Vila Regente Feijó</p>
-                      <p className="text-gray-500">São Paulo - SP</p>
+                      <p className="text-gray-500">Rua Dante Pellacani, 92</p>
+                      <p className="text-gray-500">Vila Regente Feijó, São Paulo - SP</p>
                     </div>
                     <div>
                       <h3 className="text-base font-bold mb-2">Horário de Funcionamento</h3>
@@ -60,6 +60,12 @@ function App() {
                   </a>
                 </div>
                 <p className="text-center text-[11px] text-gray-500 mt-4">Parceiros: Uber • Mercado Pago</p>
+                <div className="text-center text-[11px] text-gray-500 mt-3 border-t border-gray-200 pt-3">
+                  <p>Adega 24 Horas Rádio Tatuapé FM</p>
+                  <p>CNPJ: 65.646.583/0001-78</p>
+                  <p>Rua Dante Pellacani, 92 - Vila Regente Feijó, São Paulo - SP • Aberto 24 horas</p>
+                  <p className="mt-1">Beba com moderação. Proibido para menores de 18 anos.</p>
+                </div>
               </footer>
               <CookieConsent />
               <InstallPWA />
