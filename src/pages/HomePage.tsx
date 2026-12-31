@@ -971,80 +971,14 @@ const productCategories: ProductCategory[] = [
         name: 'Rothmans Branco Global',
         price: 20,
         description: 'Maço azul. Produto para maiores de 18 anos',
-        imageUrl: capaAdega,
+        imageUrl: '/rothmans-global.png',
         category: 'Tabacaria',
         volume: 'Maço',
         inStock: true,
         isAlcoholic: false,
         isTabacco: true
       },
-      // Essências de Narguile
-      {
-        id: 'essencia-ziggy-berry',
-        name: 'Essência Ziggy Berry',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://cdn.awsli.com.br/800x800/1798/1798617/produto/220393374/essencia-ziggy-h-wsiebce1y2.jpg',
-        category: 'Narguile',
-        volume: 'Unidade',
-        inStock: true,
-        isAlcoholic: false,
-        isTabacco: true
-      },
-      {
-        id: 'essencia-ziggy-menta',
-        name: 'Essência Ziggy Menta',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://cdn.awsli.com.br/800x800/1798/1798617/produto/221741077/essencia-ziggy-h-p4ktouwya8.png',
-        category: 'Narguile',
-        volume: 'Unidade',
-        inStock: true,
-        isAlcoholic: false,
-        isTabacco: true
-      },
-      {
-        id: 'essencia-ziggy-uva',
-        name: 'Essência Ziggy Uva',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://cdn.awsli.com.br/300x300/861/861234/produto/26351252099945f72cb.jpg',
-        category: 'Narguile',
-        volume: 'Unidade',
-        inStock: true,
-        isAlcoholic: false,
-        isTabacco: true
-      },
-      {
-        id: 'essencia-ziggy-tropical',
-        name: 'Essência Ziggy Tropical',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://images.tcdn.com.br/img/img_prod/693228/essencia_ziggy_50g_tropical_mix_de_frutas_tropicais_2915_1_9c3e3ec8012c450bdc68523b406f8229.jpg',
-        category: 'Narguile',
-        volume: 'Unidade',
-        inStock: true,
-        isAlcoholic: false,
-        isTabacco: true
-      },
-      {
-        id: 'essencia-ziggy-maca',
-        name: 'Essência Ziggy Maçã',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://tse4.mm.bing.net/th/id/OIP.Zrp2_smwQ9S5anNoAUeHvQHaJ4?r=0&rs=1&pid=ImgDetMain&o=7&rm=3',
-        category: 'Narguile',
-        volume: 'Unidade',
-        inStock: true,
-        isAlcoholic: false,
-        isTabacco: true
-      },
-      {
-        id: 'essencia-ziggy-limao',
-        name: 'Essência Ziggy Limão',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://cdn.awsli.com.br/800x800/1798/1798617/produto/220599755/essencia-ziggy-f-y82qn6i0gw.jpg',
-        category: 'Narguile',
-        volume: 'Unidade',
-        inStock: true,
-        isAlcoholic: false,
-        isTabacco: true
-      },
+      // Essências: em falta (Julio 30/12/2026) — fora do cardápio.
       {
         id: 'rosh-clover',
         name: 'Rosh Clover',
