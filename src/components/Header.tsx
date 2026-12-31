@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, User as UserIcon, Menu, Radio } from 'lucide-react';
+import { Search, User as UserIcon, Menu, Play, Pause } from 'lucide-react';
 import { useSearchStore } from '../store/searchStore';
 import { Helmet } from 'react-helmet-async';
 import { User } from '../types/User';
@@ -9,6 +9,8 @@ export const Header: React.FC = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const { query, setQuery } = useSearchStore();
 
   useEffect(() => {
@@ -23,8 +25,23 @@ export const Header: React.FC = () => {
     navigate('/');
   };
 
-  const openRadioStream = () => {
-    window.open('https://radiotatuapefm.radiostream321.com', '_blank');
+  const toggleRadioStream = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isPlaying) {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      setIsPlaying(false);
+      return;
+    }
+    audio.src = 'https://muse-ubuntu-24-04-pc-q35-ich9-2009.tail271564.ts.net/estudio.mp3';
+    try {
+      await audio.play();
+      setIsPlaying(true);
+    } catch {
+      setIsPlaying(false);
+    }
   };
 
   return (
@@ -62,11 +79,11 @@ export const Header: React.FC = () => {
 
             <div className="flex items-center space-x-4">
               <button
-                onClick={openRadioStream}
+                onClick={toggleRadioStream} aria-pressed={isPlaying}
                 className="bg-green-600 text-white px-3 py-1.5 text-sm rounded-full hover:bg-green-700 transition-colors hidden md:flex items-center gap-2"
               >
-                <Radio size={20} />
-                <span className="font-medium">Ouça ao Vivo</span>
+                {isPlaying ? <Pause size={20} /> : <Play size={20} />}
+                <span className="font-medium">{isPlaying ? 'Pausar rádio' : 'Ouça ao Vivo'}</span>
               </button>
 
               <a
@@ -120,11 +137,11 @@ export const Header: React.FC = () => {
             </form>
             <div className="flex gap-2 mt-4">
               <button
-                onClick={openRadioStream}
+                onClick={toggleRadioStream} aria-pressed={isPlaying}
                 className="flex-1 bg-green-600 text-white px-3 py-1.5 text-sm rounded-full hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
               >
-                <Radio size={20} />
-                <span className="font-medium">Ouça ao Vivo</span>
+                {isPlaying ? <Pause size={20} /> : <Play size={20} />}
+                <span className="font-medium">{isPlaying ? 'Pausar rádio' : 'Ouça ao Vivo'}</span>
               </button>
               <a
                 href="https://wa.me/5511970603441?text=Quero%20pedir%20na%20Adega%2024%20Horas"
@@ -137,6 +154,7 @@ export const Header: React.FC = () => {
             </div>
           </div>
         </div>
+        <audio ref={audioRef} preload="none" />
       </header>
     </>
   );
