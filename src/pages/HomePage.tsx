@@ -2,6 +2,12 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchStore } from '../store/searchStore';
 import { Product, ProductCategory } from '../types/Product';
 import capaAdega from '../capaadegaradio.jpg';
+import { CheckoutOficial } from '../components/CheckoutOficial';
+
+// Chave pública da aplicação Mercado Pago "Adega 24 Horas" (Vercel).
+// Com ela, o checkout é o OFICIAL do Mercado Pago e some a liberação
+// manual. Sem ela, vale o fluxo Pix dormente/manual atual.
+const CHAVE_PUBLICA_MP = (import.meta as any).env?.VITE_MP_ADEGA_PUBLIC_KEY as string | undefined;
 
 // Cardápio atualizado em 28/12/2026 a partir do cardápio do iFood da Adega.
 // Preços do iFood lidos em 30/12/2026. Vinhos Santa Carolina fora do site por ordem do Julio. Tabacaria sem preço no iFood: "Preço a confirmar".
@@ -1484,7 +1490,7 @@ export const HomePage: React.FC = () => {
             {erroForm && <p className="text-red-700 font-medium mb-3">{erroForm}</p>}
 
             <button type="submit" className="w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700">
-              Continuar para o Pix
+              Continuar para o pagamento
             </button>
           </form>
         </div>
@@ -1497,7 +1503,7 @@ export const HomePage: React.FC = () => {
             className="bg-white text-gray-900 w-full max-w-lg rounded-t-2xl md:rounded-2xl p-5"
           >
             <div className="flex items-start justify-between gap-3 mb-1">
-              <h3 className="text-xl font-bold">{pixConfirmado ? 'Pix confirmado ✓' : 'Etapa do Pix'}</h3>
+              <h3 className="text-xl font-bold">{pixConfirmado ? 'Pix confirmado ✓' : 'Pagamento — Mercado Pago'}</h3>
               <button type="button" onClick={() => setEtapaPix(null)} className="text-2xl leading-none px-2" aria-label="Fechar">×</button>
             </div>
             <p className="font-medium mb-1">{etapaPix.produto}</p>
@@ -1515,7 +1521,10 @@ export const HomePage: React.FC = () => {
                   O envio do pedido pelo WhatsApp e a recolha só liberam depois
                   que a Adega confirmar o recebimento do Pix.
                 </p>
-                {!pixQr && (
+                {CHAVE_PUBLICA_MP && etapaPix.total ? (
+                  <CheckoutOficial chavePublica={CHAVE_PUBLICA_MP} valor={etapaPix.total} codigo={etapaPix.codigo} produto={etapaPix.produto} onAprovado={() => setPixConfirmado(true)} />
+                ) : null}
+                {!CHAVE_PUBLICA_MP && !pixQr && (
                   <div className="mb-4 space-y-2">
                     <input value={pixEmail} onChange={(e) => setPixEmail(e.target.value)} type="email" placeholder="Seu e-mail (para o Pix)" className="w-full border border-gray-300 rounded-lg px-3 py-3" />
                     <button type="button" onClick={gerarPix} disabled={pixEstado === 'gerando' || !etapaPix.total} className="w-full bg-black text-white font-bold py-3 rounded-lg disabled:opacity-50">
@@ -1535,7 +1544,7 @@ export const HomePage: React.FC = () => {
                 )}
                 {pixErro && <p className="text-sm text-red-600 mb-3">{pixErro}</p>}
                 <p className="text-sm font-medium text-amber-700 mb-4">⏳ Aguardando confirmação do Pix…{pixQr ? ' A liberação é automática quando o pagamento aprovar.' : ''}</p>
-                {!pixQr && (
+                {!CHAVE_PUBLICA_MP && !pixQr && (
                   <button
                     type="button"
                     onClick={() => setPixConfirmado(true)}
