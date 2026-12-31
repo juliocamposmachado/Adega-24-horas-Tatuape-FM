@@ -164,7 +164,7 @@ export const CountdownTimer: React.FC<CountdownTimerProps> = ({ orderId, orderDa
     <div className="bg-white rounded-lg p-4 mt-4">
       <div className="flex items-center gap-2 mb-2">
         <Clock className={`${getTimerColor(isGracePeriod ? graceTimeLeft : timeLeft)}`} />
-        <h4 className="text-lg font-semibold text-white">
+        <h4 className="text-lg font-semibold text-gray-900">
           {isGracePeriod ? 'Tempo Adicional' : 'Tempo Estimado de Entrega'}
         </h4>
       </div>

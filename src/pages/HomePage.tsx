@@ -1256,9 +1256,9 @@ export const HomePage: React.FC = () => {
         <h1 className="text-3xl md:text-4xl font-extrabold text-red-500 mb-5 text-center">
           Bem-vindo à Adega Rádio Tatuapé FM
         </h1>
-        <div className="bg-red-900/90 text-white rounded-2xl shadow-lg p-6 mb-8 text-center">
+        <div className="bg-teal-800 text-white rounded-2xl shadow-lg p-6 mb-8 text-center">
           <h2 className="text-2xl font-bold mb-2">🌟 Entrega 24 Horas!</h2>
-          <p className="text-base text-red-100">
+          <p className="text-base text-teal-50">
             As melhores bebidas da região com entrega em toda São Paulo.
           </p>
         </div>
@@ -1272,7 +1272,7 @@ export const HomePage: React.FC = () => {
               onClick={() => setSelectedCategory(category.id)}
               className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors ${
                 selectedCategory === category.id
-                  ? 'bg-red-900 text-white'
+                  ? 'bg-teal-800 text-white'
                   : 'bg-white text-gray-800 border border-gray-300 hover:bg-gray-200'
               }`}
             >
@@ -1530,7 +1530,7 @@ export const HomePage: React.FC = () => {
                       href={urlUber(etapaPix.destino, etapaPix.coords)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block w-full bg-black text-white text-center text-lg font-bold py-4 rounded-lg hover:bg-gray-100"
+                      className="block w-full bg-black text-white text-center text-lg font-bold py-4 rounded-lg hover:bg-gray-800"
                     >
                       Pedir recolha no Uber — rota já preenchida
                     </a>

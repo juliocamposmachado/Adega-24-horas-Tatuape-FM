@@ -24,7 +24,7 @@ export const Tooltip: React.FC<TooltipProps> = ({ text, children, position = 'to
     >
       {isVisible && (
         <div className={`absolute z-10 ${positionClasses[position]}`}>
-          <div className="bg-gray-100 text-white text-sm rounded px-2 py-1 min-w-max">
+          <div className="bg-gray-900 text-white text-sm rounded px-2 py-1 min-w-max">
             {text}
           </div>
         </div>
