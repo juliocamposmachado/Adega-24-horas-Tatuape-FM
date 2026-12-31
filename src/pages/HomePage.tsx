@@ -4,7 +4,7 @@ import { Product, ProductCategory } from '../types/Product';
 import capaAdega from '../capaadegaradio.jpg';
 
 // Cardápio atualizado em 28/12/2026 a partir do cardápio do iFood da Adega.
-// Sem preços no site: pedido só pelo WhatsApp. Vinhos Santa Carolina removidos (sem estoque).
+// Preços do iFood lidos em 30/12/2026. Vinhos Santa Carolina fora do site por ordem do Julio. Tabacaria sem preço no iFood: "Preço a confirmar".
 const productCategories: ProductCategory[] = [
   {
     id: 'destaques',
@@ -13,6 +13,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'destaque-cerveja-budweiser-lata-269ml',
         name: 'Cerveja Budweiser Lata 269ml',
+        price: 7.58,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192219_1mxwwj2iup1.jpg',
         category: 'Destaques',
@@ -22,6 +23,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'destaque-cerveja-imperio-puro-malte-pilsen-269ml',
         name: 'Cerveja Império Puro Malte Pilsen 269ml',
+        price: 4.78,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202601051727_t5zqsmbinz7.png',
         category: 'Destaques',
@@ -31,6 +33,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'destaque-cerveja-lager-duplo-malte-brahma-269ml',
         name: 'Cerveja Lager Duplo Malte Brahma 269ml',
+        price: 5.58,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202505210929_er9yxh5l69e.png',
         category: 'Destaques',
@@ -40,6 +43,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'destaque-cerveja-stella-artois-269ml',
         name: 'Cerveja Stella Artois 269ml',
+        price: 9.18,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202305121010_qfxinvnou4g.jpg',
         category: 'Destaques',
@@ -49,6 +53,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'destaque-coca-cola-2l',
         name: 'Coca Cola 2l',
+        price: 25.18,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202605011855_t1v6l7l0tzb.jpeg',
         category: 'Destaques',
@@ -58,6 +63,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'destaque-energetico-baly-maca-verde-2l',
         name: 'Energético Baly Maçã Verde 2l',
+        price: 19.74,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202611281618_spskr8ha38j.png',
         category: 'Destaques',
@@ -67,6 +73,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'destaque-fanta-laranja-2l',
         name: 'Fanta Laranja 2l',
+        price: 19.78,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192237_sk0kydwy7k.jpg',
         category: 'Destaques',
@@ -76,6 +83,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'destaque-heineken-lata-269-ml',
         name: 'Heineken Lata 269 Ml',
+        price: 5.14,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202401300900_pre537n3v3j.png',
         category: 'Destaques',
@@ -85,6 +93,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'destaque-skol-269ml',
         name: 'Skol 269ml',
+        price: 5.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202410291843_86b3d97cvsp.jpeg',
         category: 'Destaques',
@@ -94,6 +103,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'destaque-whisky-red-label-1l',
         name: 'Whisky Red Label 1l',
+        price: 199.82,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190125_l5a387ocqmc.jpg',
         category: 'Destaques',
@@ -109,6 +119,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'cerveja-amstel-lata-269-ml',
         name: 'Cerveja Amstel Lata 269 Ml',
+        price: 5.78,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202602121831_iwvu894o66.png',
         category: 'Cervejas',
@@ -118,6 +129,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'cerveja-original-lata-269ml',
         name: 'Cerveja Original Lata 269ml',
+        price: 6.41,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202511241231_1ui34u79znd.jpeg',
         category: 'Cervejas',
@@ -127,6 +139,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'cerveja-pilsen-puro-malte-unfiltered-eisenbahn-350ml',
         name: 'Cerveja Pilsen Puro Malte Unfiltered Eisenbahn 350ml',
+        price: 9.51,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202512310909_0s9fy8xmmc1l.png',
         category: 'Cervejas',
@@ -136,6 +149,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'heineken-lata-269-ml',
         name: 'Heineken Lata 269 Ml',
+        price: 5.14,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202401300900_pre537n3v3j.png',
         category: 'Cervejas',
@@ -145,6 +159,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'skol-269ml',
         name: 'Skol 269ml',
+        price: 5.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202410291843_86b3d97cvsp.jpeg',
         category: 'Cervejas',
@@ -154,6 +169,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'cerveja-budweiser-lata-269ml',
         name: 'Cerveja Budweiser Lata 269ml',
+        price: 7.58,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192219_1mxwwj2iup1.jpg',
         category: 'Cervejas',
@@ -163,6 +179,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'cerveja-stella-artois-269ml',
         name: 'Cerveja Stella Artois 269ml',
+        price: 9.18,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202305121010_qfxinvnou4g.jpg',
         category: 'Cervejas',
@@ -172,6 +189,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'cerveja-lager-duplo-malte-brahma-269ml',
         name: 'Cerveja Lager Duplo Malte Brahma 269ml',
+        price: 5.58,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202505210929_er9yxh5l69e.png',
         category: 'Cervejas',
@@ -181,6 +199,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'cerveja-importada-estrella-galicia-269ml-fardo-12un',
         name: 'Cerveja Importada Estrella Galicia 269ml Fardo 12un',
+        price: 96.72,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202310101338_82zpcnrhovy.jpg',
         category: 'Cervejas',
@@ -190,6 +209,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'amstel-350ml',
         name: 'Amstel 350ml',
+        price: 4.08,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202606302043_ysre1wfg3s.png',
         category: 'Cervejas',
@@ -199,6 +219,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'cerveja-budweiser-350ml',
         name: 'Cerveja Budweiser 350ml',
+        price: 8.88,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192219_1837zl6pk18.jpg',
         category: 'Cervejas',
@@ -208,6 +229,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'cerveja-imperio-puro-malte-pilsen-269ml',
         name: 'Cerveja Império Puro Malte Pilsen 269ml',
+        price: 4.78,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202601051727_t5zqsmbinz7.png',
         category: 'Cervejas',
@@ -217,6 +239,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'cerveja-itaipava-350ml',
         name: 'Cerveja Itaipava 350ml',
+        price: 5.40,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202602061754_5k2rz7u7392.jpeg',
         category: 'Cervejas',
@@ -226,6 +249,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'cerveja-skol-lata-350ml',
         name: 'Cerveja Skol Lata 350ml',
+        price: 6.38,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210182204_4w4y0uue66c.jpg',
         category: 'Cervejas',
@@ -241,6 +265,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'refrigerante-dolly-guarana-2l',
         name: 'Refrigerante Dolly Guaraná 2l',
+        price: 10.58,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190038_rm1yer1nsn.jpg',
         category: 'Refrigerantes',
@@ -250,6 +275,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'coca-cola-2l',
         name: 'Coca Cola 2l',
+        price: 25.18,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202605011855_t1v6l7l0tzb.jpeg',
         category: 'Refrigerantes',
@@ -259,6 +285,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'fanta-laranja-2l',
         name: 'Fanta Laranja 2l',
+        price: 19.78,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192237_sk0kydwy7k.jpg',
         category: 'Refrigerantes',
@@ -268,6 +295,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'coca-cola-pet-200ml',
         name: 'Coca-Cola Pet 200ml',
+        price: 4.78,
         description: 'Entrega 24 horas',
         imageUrl: capaAdega,
         category: 'Refrigerantes',
@@ -277,6 +305,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'refrigerante-guarana-antarctica-2l',
         name: 'Refrigerante Guaraná Antarctica 2l',
+        price: 20.18,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202511181304_mgpfg7o79zc.png',
         category: 'Refrigerantes',
@@ -286,6 +315,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'coca-cola-1-5l',
         name: 'Coca Cola 1,5l',
+        price: 15.98,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202511291220_gdeky08gvpp.png',
         category: 'Refrigerantes',
@@ -295,6 +325,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'refrigerante-coca-cola-2-5l',
         name: 'Refrigerante Coca Cola 2,5l',
+        price: 27.98,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202404031101_ggiwp7se77i.png',
         category: 'Refrigerantes',
@@ -304,6 +335,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'fanta-laranja-2l-retornavel',
         name: 'Fanta Laranja 2l Retornável',
+        price: 17.22,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202307060812_jslpr7vkt8g.jpg',
         category: 'Refrigerantes',
@@ -313,6 +345,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'fanta-uva-2l',
         name: 'Fanta Uva 2l',
+        price: 17.22,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210200009_pughp0pxjwn.jpg',
         category: 'Refrigerantes',
@@ -322,6 +355,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'refrigerante-sabor-limao-sprite-2l',
         name: 'Refrigerante Sabor Limão Sprite 2l',
+        price: 17.22,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202408061635_eimfm91u7vq.png',
         category: 'Refrigerantes',
@@ -331,6 +365,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'suco-de-maracuja-maguary-fruit-shoot',
         name: 'Suco De Maracujá Maguary Fruit Shoot',
+        price: 2.98,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202408092241_y76q62sq0w8.jpeg',
         category: 'Refrigerantes',
@@ -346,6 +381,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'energetico-baly-maca-verde-2l',
         name: 'Energético Baly Maçã Verde 2l',
+        price: 19.74,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202611281618_spskr8ha38j.png',
         category: 'Energéticos',
@@ -355,6 +391,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'energetico-baly-sabor-tropical-2-l',
         name: 'Energético Baly Sabor Tropical 2 L',
+        price: 19.99,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202510132001_aitlk2jb17k.png',
         category: 'Energéticos',
@@ -364,6 +401,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'energetico-tradicional-baly-2l',
         name: 'Energético Tradicional Baly 2l',
+        price: 19.99,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202305190948_0qdp4letz0b.jpg',
         category: 'Energéticos',
@@ -373,6 +411,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'energetico-vibe-melancia-2l',
         name: 'Energético Vibe Melancia 2l',
+        price: 17.98,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202604071917_3hhh7lb2yni.jpeg',
         category: 'Energéticos',
@@ -382,6 +421,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'energetico-vibe-pessego-e-morango-2l',
         name: 'Energético Vibe Pêssego e Morango 2l',
+        price: 16.98,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/7240887e-98ba-45e3-a55a-2ad2667f82a2/202608261712_7HAD_i.jpg',
         category: 'Energéticos',
@@ -391,6 +431,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'energetico-vibe-tradicional-2l',
         name: 'Energético Vibe Tradicional 2l',
+        price: 17.98,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202510171342_t6i4v6kra3o.jpeg',
         category: 'Energéticos',
@@ -400,6 +441,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'red-bull-energy-drink-250ml',
         name: 'Red Bull Energy Drink 250ml',
+        price: 17.98,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202503032000_0w6lz7twxas.png',
         category: 'Energéticos',
@@ -409,6 +451,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'energetico-furioso-tropical-250-ml',
         name: 'Energético Furioso Tropical 250 Ml',
+        price: 5.98,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202505281436_fbg1gucrcv.png',
         category: 'Energéticos',
@@ -424,6 +467,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'cachaca-pitu-original-350ml',
         name: 'Cachaça Pitu Original 350ml',
+        price: 12.42,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210182337_tnni7nxspo7.jpg',
         category: 'Cachaça',
@@ -433,6 +477,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'cachaca-velho-barreiro-garrafa-910ml',
         name: 'Cachaça Velho Barreiro Garrafa 910ml',
+        price: 29.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180248_pfbmaojl1r.jpg',
         category: 'Cachaça',
@@ -442,6 +487,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'aguardente-51-965ml',
         name: 'Aguardente 51 965ml',
+        price: 27.18,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202505270945_2k9ido0adlk.png',
         category: 'Cachaça',
@@ -457,6 +503,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'gin-brasileiro-apogee-negroni-1l',
         name: 'Gin Brasileiro Apogee Negroni 1l',
+        price: 101.26,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202211091212_rh55gss6rgr.jpg',
         category: 'Gin',
@@ -466,6 +513,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'gin-eternity-tropical-900ml',
         name: 'Gin Eternity Tropical 900ml',
+        price: 45.99,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202603082304_eklj1d7s5u9.jpeg',
         category: 'Gin',
@@ -475,6 +523,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'gin-rocks-1l',
         name: 'Gin Rocks 1l',
+        price: 79.74,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202512160645_f48rhg3dbjs.png',
         category: 'Gin',
@@ -484,6 +533,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'gin-seagers-980ml',
         name: 'Gin Seagers 980ml',
+        price: 91.98,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210200052_zrpe8xchln.jpg',
         category: 'Gin',
@@ -493,6 +543,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'gin-brasileiro-apogee-citrus-london-dry-1l',
         name: 'Gin Brasileiro Apogee Citrus London Dry 1l',
+        price: 99.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202211091210_tf37lijjxxr.jpg',
         category: 'Gin',
@@ -508,6 +559,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'tequila-tequiloka-silver-1-litro',
         name: 'Tequila Tequiloka Silver 1 Litro',
+        price: 38.50,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180547_p3v1rbz3pze.jpg',
         category: 'Tequila',
@@ -523,6 +575,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'whisky-bells-blended-scotch-garrafa-700ml',
         name: 'Whisky Bells Blended Scotch Garrafa 700ml',
+        price: 105.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202307060014_kvet3kcolre.jpg',
         category: 'Whisky',
@@ -532,6 +585,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'whisky-black-e-white-1-litro',
         name: 'Whisky Black e White 1 Litro',
+        price: 189.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190016_812hrglh5hx.jpg',
         category: 'Whisky',
@@ -541,6 +595,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'whisky-master-gold-900ml',
         name: 'Whisky Master Gold 900ml',
+        price: 31.48,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202304171947_5bbiriq46qv.jpg',
         category: 'Whisky',
@@ -550,6 +605,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'whisky-natu-nobilis-1l',
         name: 'Whisky Natu Nobilis 1l',
+        price: 83.44,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192136_9kfj7af5hrc.jpg',
         category: 'Whisky',
@@ -559,6 +615,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'whisky-red-label-1l',
         name: 'Whisky Red Label 1l',
+        price: 199.82,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190125_l5a387ocqmc.jpg',
         category: 'Whisky',
@@ -568,6 +625,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'whisky-white-horse-1l',
         name: 'Whisky White Horse 1l',
+        price: 169.60,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180409_hl89qxe95js.jpg',
         category: 'Whisky',
@@ -577,6 +635,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'whisky-gold-cockland-995ml',
         name: 'Whisky Gold Cockland 995ml',
+        price: 96.58,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202211231526_qttkzutoxk9.jpg',
         category: 'Whisky',
@@ -592,6 +651,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'catuaba-selvagem-garrafa-1l',
         name: 'Catuaba Selvagem Garrafa 1l',
+        price: 40.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180017_4av33z3ziet.jpg',
         category: 'Destilado',
@@ -601,6 +661,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'coquetel-alcoolico-canelinha-da-roca-900ml',
         name: 'Coquetel Alcoólico Canelinha da Roça 900ml',
+        price: 28.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202408011410_azow1a26tpl.png',
         category: 'Destilado',
@@ -610,6 +671,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'passport-honey-670ml',
         name: 'Passport Honey 670ml',
+        price: 127.34,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202306232246_t2rocdqzqll.jpg',
         category: 'Destilado',
@@ -619,6 +681,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'rum-montilla-carta-cristal-1l',
         name: 'Rum Montilla Carta Cristal 1l',
+        price: 49.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202307060859_heietxf1p5t.jpg',
         category: 'Destilado',
@@ -628,6 +691,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vermouth-bianco-cortezano-900ml',
         name: 'Vermouth Bianco Cortezano 900ml',
+        price: 59.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210200505_1bi9mfwy8ov.jpg',
         category: 'Destilado',
@@ -637,6 +701,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'conhaque-de-gengibre-domus-900ml',
         name: 'Conhaque de Gengibre Domus 900ml',
+        price: 39.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202612091903_x50t6slhrb.png',
         category: 'Destilado',
@@ -652,6 +717,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vodka-askov-900ml',
         name: 'Vodka Askov 900ml',
+        price: 32.94,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192253_y6qogpknatk.jpg',
         category: 'Vodka',
@@ -661,6 +727,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vodka-smirnoff-garrafa-600ml',
         name: 'Vodka Smirnoff Garrafa 600ml',
+        price: 53.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180238_3sco9r5t4q8.jpg',
         category: 'Vodka',
@@ -670,6 +737,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vodka-skyy-980ml',
         name: 'Vodka Skyy 980ml',
+        price: 90.00,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202308171456_zwgjfazchva.jpg',
         category: 'Vodka',
@@ -679,6 +747,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vodka-orloff-1l',
         name: 'Vodka Orloff 1l',
+        price: 59.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202506270826_txxblbb47dh.png',
         category: 'Vodka',
@@ -694,6 +763,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vinho-tinto-suave-olaria-750ml',
         name: 'Vinho Tinto Suave Olaria 750ml',
+        price: 97.10,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190347_5gsaylkqxm.jpg',
         category: 'Vinhos',
@@ -703,6 +773,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vinho-tinto-chalise-suave-garrafa-750ml',
         name: 'Vinho Tinto Chalise Suave Garrafa 750ml',
+        price: 23.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180744_3kww51839f4.jpg',
         category: 'Vinhos',
@@ -712,6 +783,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vinho-tinto-seco-chalise-750ml',
         name: 'Vinho Tinto Seco Chalise 750ml',
+        price: 23.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202212051425_e8wjipfrt9m.jpg',
         category: 'Vinhos',
@@ -721,6 +793,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vinho-branco-chalise-seco-garrafa-750ml',
         name: 'Vinho Branco Chalise Seco Garrafa 750ml',
+        price: 23.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202510042212_0h372xip7qbc.png',
         category: 'Vinhos',
@@ -730,6 +803,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vinho-tinto-seco-goes-tradicao-750ml',
         name: 'Vinho Tinto Seco Góes Tradição 750ml',
+        price: 49.98,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202505211018_ehm2e64qcua.png',
         category: 'Vinhos',
@@ -739,6 +813,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vinho-tinto-catafesta-suave-750ml',
         name: 'Vinho Tinto Catafesta Suave 750ml',
+        price: 33.98,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202403270934_1zrocscdyn.jpeg',
         category: 'Vinhos',
@@ -748,6 +823,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vinho-pata-negra-oro-tempranillo-750ml',
         name: 'Vinho Pata Negra Oro Tempranillo 750ml',
+        price: 85.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202504081331_xw7zpb3gku.jpeg',
         category: 'Vinhos',
@@ -757,6 +833,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vinho-argentino-toro-centenario-malbec-tinto-meio-seco-750ml',
         name: 'Vinho Argentino Toro Centenario Malbec Tinto Meio Seco 750ml',
+        price: 56.94,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202504190907_dious83q1iu.jpeg',
         category: 'Vinhos',
@@ -766,6 +843,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vinho-chileno-reservado-rose-paso-los-valles-750ml',
         name: 'Vinho Chileno Reservado Rosé Paso Los Valles 750ml',
+        price: 57.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210200104_uzkpsvc0ib8.jpg',
         category: 'Vinhos',
@@ -775,6 +853,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vinho-chileno-chilano-chardonnay-branco-seco-750ml',
         name: 'Vinho Chileno Chilano Chardonnay Branco Seco 750ml',
+        price: 61.06,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190545_fbpiyelf2a.jpg',
         category: 'Vinhos',
@@ -784,6 +863,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'vinho-tinto-seco-casa-rodrigues-1l',
         name: 'Vinho Tinto Seco Casa Rodrigues 1L',
+        price: 37.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: capaAdega,
         category: 'Vinhos',
@@ -793,6 +873,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'sidra-celebrate-cereser-660ml',
         name: 'Sidra Celebrate Cereser 660ml',
+        price: 19.80,
         description: 'Produto para maiores de 18 anos',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210200022_l6066r0ex1a.jpg',
         category: 'Vinhos',
@@ -808,6 +889,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'agua-de-coco-sococo-maracuja-200ml',
         name: 'Água de Coco Sococo Maracujá 200ml',
+        price: 1.98,
         description: 'Entrega 24 horas',
         imageUrl: capaAdega,
         category: 'Água',
@@ -817,6 +899,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'agua-mineral-sem-gas-petropolis-1-5l',
         name: 'Água Mineral sem Gás Petrópolis 1,5l',
+        price: 5.38,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210202312_4qcqrqcjvjv.jpg',
         category: 'Água',
@@ -826,6 +909,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'sococo-200ml-tangerina-agua-coco',
         name: 'Sococo 200ml Tangerina Água Coco',
+        price: 1.98,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210190411_anmnl420krv.jpg',
         category: 'Água',
@@ -835,6 +919,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'minalba-agua-com-gas-510ml',
         name: 'Minalba Água Com Gás 510ml',
+        price: 3.98,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202510031837_ckuv31ctryv.jpeg',
         category: 'Água',
@@ -844,6 +929,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'agua-crystal-com-gas-500ml',
         name: 'Água Crystal com Gás 500ml',
+        price: 3.98,
         description: 'Entrega 24 horas',
         imageUrl: 'https://static.ifood-static.com.br/image/upload/t_medium/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210192309_7zkynyxpe27.jpg',
         category: 'Água',
@@ -853,6 +939,7 @@ const productCategories: ProductCategory[] = [
       {
         id: 'agua-de-coco-sococo-integral-200ml',
         name: 'Água de Coco Sococo Integral 200ml',
+        price: 4.98,
         description: 'Entrega 24 horas',
         imageUrl: capaAdega,
         category: 'Água',
