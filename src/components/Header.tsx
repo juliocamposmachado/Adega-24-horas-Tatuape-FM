@@ -87,12 +87,12 @@ export const Header: React.FC = () => {
               </button>
 
               <a
-                href="https://wa.me/5511970603441?text=Quero%20pedir%20na%20Adega%2024%20Horas"
+                href="https://www.ifood.com.br/delivery/sao-paulo-sp/adega-24-horas-radio-tatuape-fm-vila-regente-feijo/7240887e-98ba-45e3-a55a-2ad2667f82a2"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-green-600 text-white px-3 py-1.5 text-sm rounded-full hover:bg-green-700 transition-colors hidden md:flex items-center gap-2"
+                className="bg-red-600 text-white px-3 py-1.5 text-sm rounded-full hover:bg-red-700 transition-colors hidden md:flex items-center gap-2"
               >
-                <span className="font-medium">Pedir pelo WhatsApp</span>
+                <span className="font-medium">Pedir pelo iFood</span>
               </a>
 
               <button 
@@ -144,12 +144,12 @@ export const Header: React.FC = () => {
                 <span className="font-medium">{isPlaying ? 'Pausar rádio' : 'Ouça ao Vivo'}</span>
               </button>
               <a
-                href="https://wa.me/5511970603441?text=Quero%20pedir%20na%20Adega%2024%20Horas"
+                href="https://www.ifood.com.br/delivery/sao-paulo-sp/adega-24-horas-radio-tatuape-fm-vila-regente-feijo/7240887e-98ba-45e3-a55a-2ad2667f82a2"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 bg-green-600 text-white px-3 py-1.5 text-sm rounded-full hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
+                className="flex-1 bg-red-600 text-white px-3 py-1.5 text-sm rounded-full hover:bg-red-700 transition-colors flex items-center justify-center gap-2"
               >
-                <span className="font-medium">Pedir pelo WhatsApp</span>
+                <span className="font-medium">Pedir pelo iFood</span>
               </a>
             </div>
           </div>
