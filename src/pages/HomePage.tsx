@@ -1023,7 +1023,7 @@ const productCategories: ProductCategory[] = [
 ];
 
 export const HomePage: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('destaques');
+  const [selectedCategory, setSelectedCategory] = useState<string>('todos');
   const searchQuery = useSearchStore(state => state.query);
 
   // Cadastro só na hora de pedir: abre ao clicar em "Pedir pelo WhatsApp",
@@ -1218,12 +1218,12 @@ export const HomePage: React.FC = () => {
   const allCategories = useMemo(() => {
     const allProducts = productCategories.filter(category => category.id !== 'destaques').flatMap(category => category.products);
     return [
-      ...productCategories,
       {
         id: 'todos',
         name: 'Todos',
         products: allProducts
-      }
+      },
+      ...productCategories
     ];
   }, []);
 
