@@ -1252,18 +1252,6 @@ export const HomePage: React.FC = () => {
 
   return (
     <div>
-      <section className="my-3 text-center px-4 max-w-3xl mx-auto">
-        <h1 className="text-lg md:text-xl font-semibold text-gray-800 mb-2 text-center">
-          Bem-vindo à Adega Rádio Tatuapé FM
-        </h1>
-        <div className="bg-teal-800 text-white rounded-xl p-3 mb-4 text-center">
-          <h2 className="text-base font-semibold">Entrega 24 Horas</h2>
-          <p className="text-sm text-teal-50">
-            As melhores bebidas da região com entrega em toda São Paulo.
-          </p>
-        </div>
-      </section>
-
       <section>
         <div className="flex overflow-x-auto py-3 mb-6 gap-3 sticky top-0 z-30 bg-gray-100/95 backdrop-blur border-b border-gray-200">
           {allCategories.map(category => (
@@ -1338,6 +1326,15 @@ export const HomePage: React.FC = () => {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="mt-10 mb-4 text-center px-4 max-w-3xl mx-auto">
+        <h1 className="text-base md:text-lg font-semibold text-gray-700 mb-2 text-center">
+          Bem-vindo à Adega Rádio Tatuapé FM
+        </h1>
+        <p className="text-sm text-gray-600">
+          Entrega 24 horas — as melhores bebidas da região, com entrega em toda São Paulo.
+        </p>
       </section>
 
       {totalItens > 0 && !carrinhoAberto && !pedidoAberto && !etapaPix && (
