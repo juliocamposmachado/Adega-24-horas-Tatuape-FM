@@ -14,9 +14,19 @@ export default async function handler(req, res) {
   const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
 
   if (req.method === 'POST') {
-    const { codigo, valor, produto } = req.body || {};
-    const v = Number(valor);
-    if (!codigo || !Number.isFinite(v) || v < 0.01 || v > 10000)
+    const { codigo, valor, produto, itens } = req.body || {};
+    // Carrinho: vários itens, um pagamento só. Itens validados um a um;
+    // produto sem preço nunca chega aqui (não entra no total).
+    const lista = Array.isArray(itens) && itens.length
+      ? itens.slice(0, 50).map((i) => ({
+          title: String(i.title || 'Produto Adega').slice(0, 80),
+          quantity: Math.min(99, Math.max(1, parseInt(i.quantity, 10) || 1)),
+          currency_id: 'BRL',
+          unit_price: Math.round(Number(i.unit_price) * 100) / 100,
+        })).filter((i) => Number.isFinite(i.unit_price) && i.unit_price >= 0.01 && i.unit_price <= 10000)
+      : null;
+    const v = lista ? lista.reduce((t, i) => t + i.unit_price * i.quantity, 0) : Number(valor);
+    if (!codigo || !Number.isFinite(v) || v < 0.01 || v > 10000 || (Array.isArray(itens) && itens.length && !lista.length))
       return res.status(400).json({ erro: 'valor_invalido' });
     const host = req.headers['x-forwarded-host'] || req.headers.host;
     const origem = `https://${host}`;
@@ -25,7 +35,7 @@ export default async function handler(req, res) {
       method: 'POST',
       headers,
       body: JSON.stringify({
-        items: [{
+        items: lista || [{
           title: `Pedido Adega 24 Horas ${codigo}${produto ? ' - ' + String(produto).slice(0, 80) : ''}`,
           quantity: 1,
           currency_id: 'BRL',

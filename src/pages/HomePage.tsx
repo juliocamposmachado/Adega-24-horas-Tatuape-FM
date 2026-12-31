@@ -1174,7 +1174,32 @@ export const HomePage: React.FC = () => {
 
   // Cadastro só na hora de pedir: abre ao clicar em "Pedir pelo WhatsApp",
   // guarda os dados no aparelho do cliente e manda tudo junto na mensagem.
-  const [pedidoProduto, setPedidoProduto] = useState<Product | null>(null);
+  // Carrinho (Julio, 30/12/2026): vários produtos e quantidades, um
+  // total só, um pagamento só, uma coleta só. Antes cada produto era
+  // um pedido — dez produtos, dez motoboys.
+  type ItemCarrinho = { produto: Product; quantidade: number };
+  const chaveProduto = (pr: Product) => pr.name.trim().toLowerCase();
+  const [carrinho, setCarrinho] = useState<ItemCarrinho[]>(() => {
+    try { return JSON.parse(localStorage.getItem('adegaCarrinho') || '[]'); } catch { return []; }
+  });
+  const [carrinhoAberto, setCarrinhoAberto] = useState(false);
+  useEffect(() => { localStorage.setItem('adegaCarrinho', JSON.stringify(carrinho)); }, [carrinho]);
+  const adicionar = (pr: Product) => setCarrinho(c => {
+    const ex = c.find(i => chaveProduto(i.produto) === chaveProduto(pr));
+    return ex ? c.map(i => i === ex ? { ...i, quantidade: i.quantidade + 1 } : i)
+              : [...c, { produto: pr, quantidade: 1 }];
+  });
+  const mudarQtd = (pr: Product, delta: number) => setCarrinho(c =>
+    c.map(i => chaveProduto(i.produto) === chaveProduto(pr) ? { ...i, quantidade: i.quantidade + delta } : i)
+     .filter(i => i.quantidade > 0));
+  const qtdNoCarrinho = (pr: Product) => carrinho.find(i => chaveProduto(i.produto) === chaveProduto(pr))?.quantidade || 0;
+  const itensComPreco = carrinho.filter(i => typeof i.produto.price === 'number');
+  const itensSemPreco = carrinho.filter(i => typeof i.produto.price !== 'number');
+  const totalCarrinho = Math.round(itensComPreco.reduce((t, i) => t + (i.produto.price || 0) * i.quantidade, 0) * 100) / 100;
+  const totalItens = carrinho.reduce((t, i) => t + i.quantidade, 0);
+  const temRestrito = carrinho.some(i => i.produto.isAlcoholic || i.produto.isTabacco);
+  const fmt = (v: number) => v.toFixed(2).replace('.', ',');
+  const [pedidoAberto, setPedidoAberto] = useState(false);
   const [form, setForm] = useState(() => {
     try {
       return { nome: '', whatsapp: '', entrega: 'entrega', rua: '', numero: '', bairro: '', cep: '', complemento: '', referencia: '', quantidade: '1', observacao: '', maior18: false,
@@ -1193,7 +1218,7 @@ export const HomePage: React.FC = () => {
   // por webhook. Sem chave inventada e sem a chave da Jukebox (da rádio).
   // Recolha Uber: rota já preenchida, engenharia provada no aparelho do
   // Julio em 30/12/2026, sem API.
-  const [etapaPix, setEtapaPix] = useState<{ produto: string; destino: string; coords: string; mensagem: string; entrega: boolean; codigo: string; total: number | null } | null>(null);
+  const [etapaPix, setEtapaPix] = useState<{ produto: string; itens?: { title: string; quantity: number; unit_price: number }[]; destino: string; coords: string; mensagem: string; entrega: boolean; codigo: string; total: number | null } | null>(null);
   const [pixConfirmado, setPixConfirmado] = useState(false);
   // Pix real (aplicação "Adega 24 Horas"): QR gerado pelo servidor
   // (/api/pix, chave só na variável de ambiente da Vercel) e trava
@@ -1213,7 +1238,7 @@ export const HomePage: React.FC = () => {
     try {
       localStorage.setItem('adega-pedido-pendente', JSON.stringify(etapaPix));
       const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ codigo: etapaPix.codigo, valor: etapaPix.total, produto: etapaPix.produto }) });
+        body: JSON.stringify({ codigo: etapaPix.codigo, valor: etapaPix.total, produto: etapaPix.produto, itens: etapaPix.itens }) });
       const d = await r.json().catch(() => ({}));
       if (r.status === 503) { setCheckoutEstado('manual'); setCheckoutErro('Checkout ainda não ligado — vale a confirmação manual abaixo.'); return; }
       if (!r.ok || !d.init_point) { setCheckoutEstado('erro'); setCheckoutErro('Não deu para abrir o Mercado Pago. Tente de novo.'); return; }
@@ -1246,6 +1271,7 @@ export const HomePage: React.FC = () => {
         const d = await r.json().catch(() => ({}));
         if (d.aprovado) {
           setPixConfirmado(true);
+          setCarrinho([]);
           localStorage.removeItem('adega-pedido-pendente');
         }
       } catch { /* tenta de novo no próximo ciclo */ }
@@ -1287,20 +1313,22 @@ export const HomePage: React.FC = () => {
 
   const enviarPedido = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!pedidoProduto) return;
+    if (!carrinho.length) return;
     if (!form.nome.trim() || !form.whatsapp.trim()) { setErroForm('Preencha seu nome e seu WhatsApp.'); return; }
     if (form.entrega === 'entrega' && (!form.rua.trim() || !form.numero.trim() || !form.bairro.trim())) {
       setErroForm('Para entrega, preencha rua, número e bairro.'); return;
     }
-    if ((pedidoProduto.isAlcoholic || pedidoProduto.isTabacco) && !form.maior18) {
+    if (temRestrito && !form.maior18) {
       setErroForm('Confirme que você tem 18 anos ou mais.'); return;
     }
     localStorage.setItem('adegaCliente', JSON.stringify(form));
+    const codigo = Math.random().toString(36).slice(2, 8).toUpperCase();
     const linhas = [
       'Quero pedir na Adega 24 Horas:',
-      `Produto: ${pedidoProduto.name}`,
-      `Quantidade: ${form.quantidade || '1'}`,
-      ...(pedidoProduto.price ? [`Total: R$ ${(pedidoProduto.price * Math.max(1, parseInt(form.quantidade || '1', 10) || 1)).toFixed(2).replace('.', ',')}`] : []),
+      ...carrinho.map(i => typeof i.produto.price === 'number'
+        ? `${i.quantidade}x ${i.produto.name} — R$ ${fmt(i.produto.price * i.quantidade)}`
+        : `${i.quantidade}x ${i.produto.name} — preço a confirmar com a Adega (NÃO incluído no total pago)`),
+      ...(totalCarrinho > 0 ? [`Total pago no Mercado Pago: R$ ${fmt(totalCarrinho)}`] : []),
       '',
       `Nome: ${form.nome}`,
       `WhatsApp: ${form.whatsapp}`,
@@ -1314,14 +1342,12 @@ export const HomePage: React.FC = () => {
     if (localizacao) linhas.push(`Minha localização: ${localizacao}`);
     if (form.observacao) linhas.push(`Observação: ${form.observacao}`);
     if (form.entrega === 'entrega') linhas.push('Vou pedir a recolha pelo Uber aqui pelo site.');
-    const codigo = Math.random().toString(36).slice(2, 8).toUpperCase();
     linhas.push(`Código do pedido: ${codigo}`);
-    linhas.push('Pix confirmado pela Adega.');
-    // Nada é enviado ainda: primeiro a etapa Pix. WhatsApp e Uber só
-    // aparecem depois da confirmação do Pix.
+    linhas.push('Pagamento confirmado pelo Mercado Pago.');
     setPixConfirmado(false); setCheckoutEstado('pronto'); setCheckoutErro('');
     setEtapaPix({
-      produto: pedidoProduto.name,
+      produto: carrinho.map(i => `${i.quantidade}x ${i.produto.name}`).join(', '),
+      itens: itensComPreco.map(i => ({ title: i.produto.name.slice(0, 80), quantity: i.quantidade, unit_price: i.produto.price || 0 })),
       destino: form.entrega === 'entrega'
         ? `${form.rua}, ${form.numero}${form.complemento ? ' - ' + form.complemento : ''} - ${form.bairro}, São Paulo - SP${form.cep ? ', ' + form.cep : ''}`
         : 'Retirada na Adega',
@@ -1329,9 +1355,10 @@ export const HomePage: React.FC = () => {
       mensagem: linhas.join('\n'),
       entrega: form.entrega === 'entrega',
       codigo,
-      total: pedidoProduto.price ? Math.round(pedidoProduto.price * Math.max(1, parseInt(form.quantidade || '1', 10) || 1) * 100) / 100 : null,
+      total: totalCarrinho > 0 ? totalCarrinho : null,
     });
-    setPedidoProduto(null);
+    setPedidoAberto(false);
+    setCarrinhoAberto(false);
   };
 
   const allCategories = useMemo(() => {
@@ -1431,13 +1458,21 @@ export const HomePage: React.FC = () => {
                 ) : (
                   <p className="text-sm font-medium text-amber-700 mb-3">Preço a confirmar com a Adega</p>
                 )}
-                <div className="flex items-center justify-end">
-                  <button
-                    onClick={() => { setErroForm(''); setLocalizacao(''); setPedidoProduto(product); }}
-                    className="px-4 py-2 rounded-lg transition inline-block text-center bg-green-600 text-white hover:bg-green-700"
-                  >
-                    Pedir pelo WhatsApp
-                  </button>
+                <div className="flex items-center justify-end gap-2">
+                  {qtdNoCarrinho(product) > 0 ? (
+                    <div className="flex items-center gap-2">
+                      <button onClick={() => mudarQtd(product, -1)} className="w-10 h-10 rounded-lg bg-gray-200 text-gray-900 text-xl font-bold" aria-label="Tirar um">−</button>
+                      <span className="font-bold text-gray-900 min-w-6 text-center">{qtdNoCarrinho(product)} no carrinho</span>
+                      <button onClick={() => mudarQtd(product, 1)} className="w-10 h-10 rounded-lg bg-green-600 text-white text-xl font-bold" aria-label="Adicionar mais um">+</button>
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => adicionar(product)}
+                      className="px-4 py-2 rounded-lg transition inline-block text-center bg-green-600 text-white hover:bg-green-700 font-medium"
+                    >
+                      Adicionar ao carrinho
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -1445,8 +1480,49 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {pedidoProduto && (
-        <div className="fixed inset-0 z-50 bg-black/70 flex items-end md:items-center justify-center p-0 md:p-4" onClick={() => setPedidoProduto(null)}>
+      {totalItens > 0 && !carrinhoAberto && !pedidoAberto && !etapaPix && (
+        <button onClick={() => setCarrinhoAberto(true)} className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:w-96 z-40 bg-green-600 text-white text-lg font-bold py-4 rounded-xl shadow-2xl hover:bg-green-700">
+          🛒 Carrinho: {totalItens} {totalItens === 1 ? 'item' : 'itens'}{totalCarrinho > 0 ? ` • R$ ${fmt(totalCarrinho)}` : ''} — Ver carrinho
+        </button>
+      )}
+
+      {carrinhoAberto && (
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-end md:items-center justify-center p-0 md:p-4" onClick={() => setCarrinhoAberto(false)}>
+          <div onClick={(e) => e.stopPropagation()} className="bg-white text-gray-900 w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl md:rounded-2xl p-5">
+            <div className="flex items-start justify-between gap-3 mb-3">
+              <h3 className="text-xl font-bold">🛒 Seu carrinho</h3>
+              <button type="button" onClick={() => setCarrinhoAberto(false)} className="text-2xl leading-none px-2" aria-label="Fechar">×</button>
+            </div>
+            {carrinho.length === 0 && <p className="text-gray-600">Carrinho vazio.</p>}
+            {carrinho.map(i => (
+              <div key={chaveProduto(i.produto)} className="flex items-center justify-between gap-3 border-b border-gray-200 py-3">
+                <div className="flex-1">
+                  <p className="font-medium">{i.produto.name}</p>
+                  {typeof i.produto.price === 'number'
+                    ? <p className="text-sm text-gray-600">R$ {fmt(i.produto.price)} cada — <strong>R$ {fmt(i.produto.price * i.quantidade)}</strong></p>
+                    : <p className="text-sm font-medium text-amber-700">Preço a confirmar com a Adega — não entra no total pago</p>}
+                </div>
+                <div className="flex items-center gap-2">
+                  <button onClick={() => mudarQtd(i.produto, -1)} className="w-9 h-9 rounded-lg bg-gray-200 font-bold text-lg" aria-label="Tirar um">−</button>
+                  <span className="font-bold min-w-6 text-center">{i.quantidade}</span>
+                  <button onClick={() => mudarQtd(i.produto, 1)} className="w-9 h-9 rounded-lg bg-green-600 text-white font-bold text-lg" aria-label="Adicionar mais um">+</button>
+                </div>
+              </div>
+            ))}
+            {itensSemPreco.length > 0 && (
+              <p className="text-sm text-amber-700 font-medium mt-3">Item sem preço (tabacaria) vai na mensagem para a Adega confirmar o preço — ele NÃO é cobrado neste pagamento.</p>
+            )}
+            <p className="text-xl font-bold mt-4 mb-4">Total: R$ {fmt(totalCarrinho)}</p>
+            <button type="button" disabled={!carrinho.length} onClick={() => { setErroForm(''); setCarrinhoAberto(false); setPedidoAberto(true); }} className="w-full bg-green-600 text-white text-lg font-bold py-4 rounded-lg hover:bg-green-700 disabled:opacity-50">
+              Continuar pedido — um pagamento só
+            </button>
+            <button type="button" onClick={() => setCarrinhoAberto(false)} className="w-full mt-3 py-3 rounded-lg border border-gray-300 font-medium">Continuar comprando</button>
+          </div>
+        </div>
+      )}
+
+      {pedidoAberto && (
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-end md:items-center justify-center p-0 md:p-4" onClick={() => setPedidoAberto(false)}>
           <form
             onSubmit={enviarPedido}
             onClick={(e) => e.stopPropagation()}
@@ -1454,14 +1530,15 @@ export const HomePage: React.FC = () => {
           >
             <div className="flex items-start justify-between gap-3 mb-1">
               <h3 className="text-xl font-bold">Seu pedido</h3>
-              <button type="button" onClick={() => setPedidoProduto(null)} className="text-2xl leading-none px-2" aria-label="Fechar">×</button>
+              <button type="button" onClick={() => setPedidoAberto(false)} className="text-2xl leading-none px-2" aria-label="Fechar">×</button>
             </div>
-            <p className="font-medium mb-1">{pedidoProduto.name}</p>
-            <p className="text-sm text-gray-500 mb-4">Preencha uma vez — fica guardado no seu aparelho para o próximo pedido. Depois vem a etapa do Pix: o envio pelo WhatsApp e a recolha só liberam com o Pix confirmado.</p>
-
-            <label className="block text-sm font-medium mb-3">Quantidade
-              <input type="number" min="1" value={form.quantidade} onChange={(e) => campo('quantidade', e.target.value)} className="mt-1 w-24 border rounded-lg px-3 py-2" />
-            </label>
+            <div className="mb-3">
+              {carrinho.map(i => (
+                <p key={chaveProduto(i.produto)} className="font-medium">{i.quantidade}x {i.produto.name}{typeof i.produto.price === 'number' ? ` — R$ ${fmt(i.produto.price * i.quantidade)}` : ' — preço a confirmar'}</p>
+              ))}
+              <p className="text-lg font-bold mt-2">Total: R$ {fmt(totalCarrinho)}</p>
+            </div>
+            <p className="text-sm text-gray-500 mb-4">Preencha uma vez — fica guardado no seu aparelho para o próximo pedido. Depois vem o pagamento no Mercado Pago: o envio pelo WhatsApp e a recolha só liberam com o pagamento confirmado.</p>
             <label className="block text-sm font-medium mb-3">Seu nome *
               <input value={form.nome} onChange={(e) => campo('nome', e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2" autoComplete="name" />
             </label>
@@ -1510,7 +1587,7 @@ export const HomePage: React.FC = () => {
               <textarea value={form.observacao} onChange={(e) => campo('observacao', e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2" rows={2} placeholder="Gelada, troco para quanto, forma de pagamento..." />
             </label>
 
-            {(pedidoProduto.isAlcoholic || pedidoProduto.isTabacco) && (
+            {temRestrito && (
               <label className="flex items-center gap-2 text-sm font-medium mb-3">
                 <input type="checkbox" checked={form.maior18} onChange={(e) => campo('maior18', e.target.checked)} />
                 Tenho 18 anos ou mais
