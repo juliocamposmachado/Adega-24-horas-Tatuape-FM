@@ -991,28 +991,6 @@ const productCategories: ProductCategory[] = [
         isAlcoholic: false,
         isTabacco: true
       },
-      {
-        id: 'folha-aluminio-asterisco',
-        name: 'Folha de Alumínio para Narguile - Asterisco (caixinha)',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://http2.mlstatic.com/D_NQ_NP_978713-MLB82776496720_032025-O.webp',
-        category: 'Narguile',
-        volume: 'Caixinha',
-        inStock: false,
-        isAlcoholic: false,
-        isTabacco: true
-      },
-      {
-        id: 'carvao-stork',
-        name: 'Carvão Stork, fibra coco 1kg',
-        description: 'Produto para maiores de 18 anos',
-        imageUrl: 'https://tse2.mm.bing.net/th/id/OIP.UHVuM7uLPt0w5hbbO3DeZQHaEN?r=0&rs=1&pid=ImgDetMain&o=7&rm=3',
-        category: 'Tabacaria',
-        volume: '1kg',
-        inStock: true,
-        isAlcoholic: false,
-        isTabacco: true
-      },
       // Acessórios para fumar
       {
         id: 'dichavador-beizze',
