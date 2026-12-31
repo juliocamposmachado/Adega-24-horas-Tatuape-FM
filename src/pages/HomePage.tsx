@@ -1309,7 +1309,7 @@ export const HomePage: React.FC = () => {
     linhas.push('Pix confirmado pela Adega.');
     // Nada é enviado ainda: primeiro a etapa Pix. WhatsApp e Uber só
     // aparecem depois da confirmação do Pix.
-    setPixConfirmado(false); setPixQr(null); setPixEstado('manual'); setPixErro('');
+    setPixConfirmado(false); setCheckoutEstado('pronto'); setCheckoutErro('');
     setEtapaPix({
       produto: pedidoProduto.name,
       destino: form.entrega === 'entrega'
