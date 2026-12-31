@@ -1095,14 +1095,13 @@ export const HomePage: React.FC = () => {
   // por webhook. Sem chave inventada e sem a chave da Jukebox (da rádio).
   // Recolha Uber: rota já preenchida, engenharia provada no aparelho do
   // Julio em 30/12/2026, sem API.
-  const [etapaPix, setEtapaPix] = useState<{ produto: string; destino: string; coords: string; mensagem: string; entrega: boolean; codigo: string } | null>(null);
+  const [etapaPix, setEtapaPix] = useState<{ produto: string; destino: string; coords: string; mensagem: string; entrega: boolean; codigo: string; total: number | null } | null>(null);
   const [pixConfirmado, setPixConfirmado] = useState(false);
   // Pix real (aplicação "Adega 24 Horas"): QR gerado pelo servidor
   // (/api/pix, chave só na variável de ambiente da Vercel) e trava
   // liberando sozinha quando o Mercado Pago aprova. Enquanto a chave
   // não estiver na Vercel, o servidor responde 503 e vale a
   // confirmação manual atual — nada quebra.
-  const [pixValor, setPixValor] = useState('');
   const [pixEmail, setPixEmail] = useState('');
   const [pixQr, setPixQr] = useState<{ id: number; qr_code: string | null; qr_base64: string | null } | null>(null);
   const [pixEstado, setPixEstado] = useState<'manual' | 'gerando' | 'aguardando' | 'erro'>('manual');
@@ -1113,7 +1112,7 @@ export const HomePage: React.FC = () => {
     setPixEstado('gerando'); setPixErro('');
     try {
       const r = await fetch('/api/pix', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ codigo: etapaPix.codigo, valor: Number(pixValor.replace(',', '.')), email: pixEmail, descricao: `Pedido Adega 24 Horas ${etapaPix.codigo} - ${etapaPix.produto}` }) });
+        body: JSON.stringify({ codigo: etapaPix.codigo, valor: etapaPix.total, email: pixEmail, descricao: `Pedido Adega 24 Horas ${etapaPix.codigo} - ${etapaPix.produto}` }) });
       const d = await r.json().catch(() => ({}));
       if (r.status === 503) { setPixEstado('manual'); setPixErro('Pix automático ainda não ligado — vale a confirmação manual abaixo.'); return; }
       if (!r.ok) { setPixEstado('erro'); setPixErro('Não deu para gerar o Pix. Confira valor e e-mail e tente de novo.'); return; }
@@ -1178,6 +1177,7 @@ export const HomePage: React.FC = () => {
       'Quero pedir na Adega 24 Horas:',
       `Produto: ${pedidoProduto.name}`,
       `Quantidade: ${form.quantidade || '1'}`,
+      ...(pedidoProduto.price ? [`Total: R$ ${(pedidoProduto.price * Math.max(1, parseInt(form.quantidade || '1', 10) || 1)).toFixed(2).replace('.', ',')}`] : []),
       '',
       `Nome: ${form.nome}`,
       `WhatsApp: ${form.whatsapp}`,
@@ -1196,7 +1196,7 @@ export const HomePage: React.FC = () => {
     linhas.push('Pix confirmado pela Adega.');
     // Nada é enviado ainda: primeiro a etapa Pix. WhatsApp e Uber só
     // aparecem depois da confirmação do Pix.
-    setPixConfirmado(false); setPixQr(null); setPixEstado('manual'); setPixErro(''); setPixValor('');
+    setPixConfirmado(false); setPixQr(null); setPixEstado('manual'); setPixErro('');
     setEtapaPix({
       produto: pedidoProduto.name,
       destino: form.entrega === 'entrega'
@@ -1206,6 +1206,7 @@ export const HomePage: React.FC = () => {
       mensagem: linhas.join('\n'),
       entrega: form.entrega === 'entrega',
       codigo,
+      total: pedidoProduto.price ? Math.round(pedidoProduto.price * Math.max(1, parseInt(form.quantidade || '1', 10) || 1) * 100) / 100 : null,
     });
     setPedidoProduto(null);
   };
@@ -1301,6 +1302,11 @@ export const HomePage: React.FC = () => {
                 <p className="text-gray-600 mb-2">{product.description}</p>
                 {product.volume && (
                   <p className="text-sm text-gray-500 mb-4">{product.volume}</p>
+                )}
+                {typeof product.price === 'number' ? (
+                  <p className="text-2xl font-bold text-gray-900 mb-3">R$ {product.price.toFixed(2).replace('.', ',')}</p>
+                ) : (
+                  <p className="text-sm font-medium text-amber-700 mb-3">Preço a confirmar com a Adega</p>
                 )}
                 <div className="flex items-center justify-end">
                   <button
@@ -1416,16 +1422,17 @@ export const HomePage: React.FC = () => {
             {!pixConfirmado && (
               <>
                 <p className="text-sm text-gray-600 mb-4">
-                  Faça o Pix combinado com a Adega informando o código do pedido.
+                  {etapaPix.total
+                    ? <>Total da compra: <strong>R$ {etapaPix.total.toFixed(2).replace('.', ',')}</strong> — já preenchido, é só autorizar o pagamento.</>
+                    : 'Preço a confirmar com a Adega antes do Pix.'}
                   O envio do pedido pelo WhatsApp e a recolha só liberam depois
                   que a Adega confirmar o recebimento do Pix.
                 </p>
                 {!pixQr && (
                   <div className="mb-4 space-y-2">
-                    <input value={pixValor} onChange={(e) => setPixValor(e.target.value)} inputMode="decimal" placeholder="Valor combinado com a Adega (R$)" className="w-full border border-gray-300 rounded-lg px-3 py-3" />
                     <input value={pixEmail} onChange={(e) => setPixEmail(e.target.value)} type="email" placeholder="Seu e-mail (para o Pix)" className="w-full border border-gray-300 rounded-lg px-3 py-3" />
-                    <button type="button" onClick={gerarPix} disabled={pixEstado === 'gerando'} className="w-full bg-black text-white font-bold py-3 rounded-lg disabled:opacity-50">
-                      {pixEstado === 'gerando' ? 'Gerando Pix…' : 'Gerar Pix'}
+                    <button type="button" onClick={gerarPix} disabled={pixEstado === 'gerando' || !etapaPix.total} className="w-full bg-black text-white font-bold py-3 rounded-lg disabled:opacity-50">
+                      {pixEstado === 'gerando' ? 'Gerando Pix…' : etapaPix.total ? `Pagar R$ ${etapaPix.total.toFixed(2).replace('.', ',')} no Pix` : 'Preço a confirmar'}
                     </button>
                   </div>
                 )}
