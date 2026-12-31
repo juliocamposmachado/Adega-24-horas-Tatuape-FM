@@ -35,6 +35,7 @@ export const Header: React.FC = () => {
       setIsPlaying(false);
       return;
     }
+    audio.volume = 0.25;
     audio.src = 'https://muse-ubuntu-24-04-pc-q35-ich9-2009.tail271564.ts.net/estudio.mp3';
     try {
       await audio.play();
