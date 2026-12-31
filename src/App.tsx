@@ -59,7 +59,10 @@ function App() {
                     Prefere comprar pelo iFood? Pedir no iFood
                   </a>
                 </div>
-                <p className="text-center text-[11px] text-gray-500 mt-4">Parceiros: Uber • Mercado Pago</p>
+                <p className="text-center text-xs mt-4">
+                  <a href="/sobre.html" className="text-gray-600 underline hover:text-teal-800">Sobre a Adega 24 Horas</a>
+                </p>
+                <p className="text-center text-[11px] text-gray-500 mt-2">Parceiros: Uber • Mercado Pago</p>
                 <div className="text-center text-[11px] text-gray-500 mt-3 border-t border-gray-200 pt-3">
                   <p>Adega 24 Horas Rádio Tatuapé FM</p>
                   <p>CNPJ: 65.646.583/0001-78</p>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adega-24-horas-tatuape-fm.vercel.app/sitemap.xml
